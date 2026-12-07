@@ -60,10 +60,6 @@ En el resto de los casos, el trámite puede enviarse a ROL-REVISION.
 ## 3.a Revisión ROL-REVISION
 ROL-REVISION valida los cambios solicitados, la información técnica y completa la cotización si no fue adjuntada.
 
-- Si no existe DOC-COTIZACION-AUT, el revisor debe cotizar y subir el documento. El tramite se envia al sistema para ser procesado y derivado a ROL-REVISION cuando esté listo.
-
-- Si la cotización existe, el revisor valida la información técnica y el interés asegurable. Si todo es correcto, ➜ **ENVÍA** a ROL-DIGITACION.
-
 - ➜ **ENVÍA** a ROL-DIGITACION para que se registre la variación en los sistemas del INS o para realizar correcciones.
 - ➜ **ENVÍA** a ROL-FINIQUITO si la variación ya fue registrada.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.
@@ -437,4 +433,5 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En producción |
 |---|---|---|---|---|
-| 1.0 | 2026-11-20 | Equipo funcional | Primera versión estandarizada | No |
+| 1.0 | 2026-11-20 | Equipo funcional | Primera versión estandarizada | Si |
+| 1.0 | 2026-11-20 | Sheila y Kennth | Solicitan no cargar cotización en revisor | Ss |
