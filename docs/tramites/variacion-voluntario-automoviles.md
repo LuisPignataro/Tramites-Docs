@@ -434,4 +434,4 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Versión | Fecha | Autor | Cambio | En producción |
 |---|---|---|---|---|
 | 1.0 | 2026-11-20 | Equipo funcional | Primera versión estandarizada | Si |
-| 1.0 | 2026-11-20 | Sheila y Kennth | Solicitan no cargar cotización en revisor | Ss |
+| 1.0 | 2026-12-07 | Sheila y Kennth | Solicitan no cargar cotización en revisor | Si |
