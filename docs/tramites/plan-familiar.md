@@ -1,8 +1,8 @@
 ---
 id: TRAM-PLAN-FAMILIAR
 titulo: Plan Familiar
-version: 1.1
-estado: borrador
+version: 1.2
+estado: final
 workflow: WF-CAD-REV-DIG-FIN
 roles:
   - ROLE-CAD
@@ -50,26 +50,29 @@ Las acciones posibles son:
 
 - **Enviar a sede:** deriva el trámite a ROL-TRAMITES.
 - **Devolver a CAD:** devuelve el trámite a ROL-CAD cuando considere necesaria información adicional o existan datos inconsistentes.
-- **Mantener en revisión:** conserva el trámite en revisión mientras se completa la gestión.
 
 Los trámites devueltos a ROL-CAD quedan en pendientes hasta que CAD realice las correcciones y vuelva a enviarlos a revisión.
 
 ## 4. ROL-TRAMITES, sede
 
+Antes de llegar a sede, el sistema genera los documentos consolidados necesarios para la gestión en ROL-TRAMITES.
+
 Una vez enviado por ROL-REVISION, ROL-TRAMITES recibe el trámite en sede.
 
+- ROL-TRAMITES completa los campos **Referencia** y **Enlase** para relacionar el trámite con la aseguradora.
 - El trámite permanece en **Pendientes** mientras se completa la gestión.
-- Puede devolver el trámite a ROL-CAD si considera necesaria información adicional o detecta datos inconsistentes.
+- ROL-TRAMITES completa el campo **Contrato** antes de enviar el trámite a ROL-FINIQUITO.
+- Puede devolver el trámite a ROL-REVISION si considera necesaria información adicional o detecta datos inconsistentes.
 - Una vez finalizada la gestión, envía el trámite únicamente a ROL-FINIQUITO.
 
 ## 5. ROL-FINIQUITO
 
-ROL-FINIQUITO gestiona las pólizas obtenidas durante la gestión mediante el servicio web.
+ROL-FINIQUITO es automático.
 
-- Si una póliza no existe en SIP, la agrega.
-- Si existe, solicita o realiza la actualización correspondiente.
-- Envía la notificación al asegurado y al agente.
-- Cierra el trámite y deja trazabilidad del cierre.
+- Busca todos los trámites de Plan Familiar que pertenecen a la solicitud.
+- Copia el campo **Contrato** y su valor desde el trámite procesado a los trámites relacionados que estén pendientes.
+- Marca la solicitud como cerrada.
+- Envía los trámites pendientes de Plan Familiar a su destino y deja trazabilidad del cierre.
 
 ## 6. Diagrama del flujo para usuarios
 
@@ -88,14 +91,16 @@ flowchart TD
   REVISION_PEND -->|"Enviar a sede"| TRAMITES["3. ROL-TRAMITES / SEDE"]
   REVISION -->|"Enviar a sede"| TRAMITES
 
-  TRAMITES -->|"Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
+  TRAMITES -->|"Completar Referencia y Enlase<br/>Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
   TRAMITES_PEND -->|"Mantener"| TRAMITES_PEND
-  TRAMITES_PEND -->|"Devolver a CAD"| CAD
-  TRAMITES_PEND -->|"Gestión realizada: enviar a Finiquito"| FINIQUITO["4. ROL-FINIQUITO"]
-  TRAMITES -->|"Devolver a CAD"| CAD
-  TRAMITES -->|"Gestión realizada: enviar a Finiquito"| FINIQUITO
+  TRAMITES_PEND -->|"Información adicional o datos por corregir"| REVISION
+  TRAMITES -->|"Información adicional o datos por corregir"| REVISION
+  TRAMITES_PEND -->|"Contrato completado<br/>Enviar a Finiquito"| FINIQUITO["4. ROL-FINIQUITO<br/>(automático)"]
 
-  FINIQUITO --> CIERRE(["Trámite cerrado"])
+  FINIQUITO --> BUSCAR["Buscar trámites de Plan Familiar<br/>pendientes de la misma solicitud"]
+  BUSCAR --> COPIAR["Copiar Contrato a los<br/>trámites relacionados pendientes"]
+  COPIAR --> CERRAR["Cerrar la solicitud<br/>y enviar los trámites a su destino"]
+  CERRAR --> CIERRE(["Flujo finalizado"])
 ```
 
 ## 7. Documentos
@@ -133,7 +138,17 @@ Cada campo de notas permite registrar los datos correspondientes a las emisiones
 | EMISIONES | `PlanFamiliar.Emisiones` | Emisiones | Text (notas) | Nombre, placa y parentesco o afinidad |
 | VARIACIONES | `PlanFamiliar.Variaciones` | Variaciones | Text (notas) | Póliza, nombre, placa y parentesco o afinidad |
 
-### 8.4 Comentarios
+### 8.4 Gestión en sede
+
+Los siguientes campos se completan durante la gestión en ROL-TRAMITES:
+
+| Sección | Campo | Label | Tipo de dato | Uso |
+|---|---|---|---|---|
+| GESTIÓN EN SEDE | `PlanFamiliar.Referencia` | Referencia | Text | Referencia de seguimiento del trámite ante la aseguradora |
+| GESTIÓN EN SEDE | `PlanFamiliar.Enlase` | Enlase | Text | Enlace o identificador para relacionar el trámite con la aseguradora |
+| GESTIÓN EN SEDE | `PlanFamiliar.Contrato` | Contrato | Text | Número o identificador del contrato que se propaga a los trámites relacionados |
+
+### 8.5 Comentarios
 
 | Sección | Campo | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
@@ -199,40 +214,44 @@ Cada campo de notas permite registrar los datos correspondientes a las emisiones
 #### Tareas
 
 1. Gestionar la solicitud en los sistemas del INS.
-2. Mantener el trámite en pendientes hasta completar la gestión.
-3. Enviar a ROL-FINIQUITO una vez finalizado.
+2. Completar los campos Referencia y Enlase.
+3. Mantener el trámite en Pendientes hasta completar la gestión.
+4. Completar el campo Contrato.
+5. Enviar a ROL-REVISION cuando se requiera información adicional o corregir datos.
+6. Enviar a ROL-FINIQUITO una vez finalizada la gestión.
 
 #### Salidas posibles
 
 | Resultado | Próximo rol |
 |---|---|
 | Gestión pendiente | ROL-TRAMITES |
-| Información adicional necesaria o datos por corregir | ROL-CAD |
-| Gestión completada | ROL-FINIQUITO |
+| Información adicional necesaria o datos por corregir | ROL-REVISION |
+| Gestión completada con Contrato informado | ROL-FINIQUITO |
 
 ### 9.4 ROL-FINIQUITO
 
 #### Entrada
 
 - Solicitud gestionada por sede.
-- Resultado de la gestión, incluidas las pólizas correspondientes.
+- Trámite con los campos Referencia, Enlase y Contrato completos.
 
 #### Tareas
 
-1. Leer las pólizas correspondientes mediante el servicio web.
-2. Cargarlas o actualizarlas en SIP.
-3. Enviar la notificación al asegurado y al agente.
-4. Cerrar el trámite y dejar trazabilidad.
+1. Identificar los trámites de Plan Familiar pendientes que pertenecen a la misma solicitud.
+2. Copiar el campo Contrato y su valor a los trámites relacionados pendientes.
+3. Enviar los trámites pendientes de Plan Familiar a su destino.
+4. Marcar la solicitud como cerrada y dejar trazabilidad.
 
 #### Salidas posibles
 
 | Resultado | Estado final |
 |---|---|
-| Finiquito completado | Trámite cerrado |
+| Finiquito completado | Solicitud cerrada; trámites enviados a su destino |
 
 ## 10. Historial de cambios
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
+| 1.2 | 2026-12-29 | Equipo funcional | Incorporación de Contrato, Referencia y Enlase, y actualización del flujo de Finiquito | No |
 | 1.1 | 2026-12-29 | Equipo funcional | Actualización de campos y documentos del Plan Familiar | No |
 | 1.0 | 2026-12-17 | Equipo funcional | Primera versión del Plan Familiar | No |

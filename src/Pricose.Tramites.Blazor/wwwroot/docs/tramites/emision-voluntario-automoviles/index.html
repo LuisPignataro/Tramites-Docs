@@ -14,7 +14,7 @@
       <script>
         // Current page data
         var mkdocs_page_name = "Emision Voluntario Automoviles";
-        var mkdocs_page_input_path = "tramites\\emision-voluntario-aotomoviles.md";
+        var mkdocs_page_input_path = "tramites\\emision-voluntario-automoviles.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -53,6 +53,10 @@
                   <li class="toctree-l1"><a class="reference internal" href="../emision-hogar-seguro-2000/">Emision Hogar Seguro 2000</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../emision-incendio-comercial/">Emision Incendio Comercial</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-RT/">Emision RT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rehabilitacion-RT/">Rehabilitacion RT</a>
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Emision Voluntario Automoviles</a>
     <ul class="current">
@@ -158,11 +162,17 @@
     </li>
         </ul>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#13-observaciones-funcionales">13. Observaciones funcionales</a>
-    </li>
-    <li class="toctree-l2"><a class="reference internal" href="#14-historial-de-cambios">14. Historial de cambios</a>
+    <li class="toctree-l2"><a class="reference internal" href="#13-historial-de-cambios">13. Historial de cambios</a>
     </li>
     </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../variacion-voluntario-automoviles/">Variación de Automóvil</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../plan-familiar/">Plan Familiar</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../generico_en_digitacion/">Tramite Generico en Digitacion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../generico_en_sede/">Tramite Generico en Sede</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Workflows</span></p>
@@ -261,7 +271,6 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
   J --&gt;|"No"| D
   J --&gt;|"Sí"| H["ROL-DIGITACION"]
 
-  H --&gt; R["ROL-REVISION"]
   R --&gt; S{"¿Revisión aprobada?"}
   S --&gt;|"No"| H
   S --&gt;|"Sí"| I["ROL-FINIQUITO"]
@@ -271,10 +280,14 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 
   H --&gt; L["Digitar póliza en el INS"]
   L --&gt; M["Enviar a revisión final"]
-  M --&gt; F
+  M --&gt; R["ROL-REVISION"]
 
   I --&gt; N["Validar automáticamente y cargar en SIP"]
-  N --&gt; O["Trámite finalizado"]</code></pre>
+  N --&gt; O{"¿Validación exitosa?"}
+  O --&gt;|"No"| H
+  O --&gt;|"Sí"| Z
+
+  Z["Trámite finalizado"]</code></pre>
 <h2 id="7-documentos-requeridos">7. Documentos requeridos<a class="headerlink" href="#7-documentos-requeridos" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -322,6 +335,22 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 <tr>
 <td style="text-align: right;">5</td>
+<td>Solicitud de automóvil - parte 5</td>
+<td>DOC-SOLICITUD-AUT-P5</td>
+<td>Sí</td>
+<td>ROL-CAD</td>
+<td>Continuación de la solicitud</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Solicitud de automóvil - parte 6</td>
+<td>DOC-SOLICITUD-AUT-P6</td>
+<td>Sí</td>
+<td>ROL-CAD</td>
+<td>Continuación de la solicitud</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
 <td>KYC</td>
 <td>DOC-KYC</td>
 <td>Sí</td>
@@ -329,7 +358,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Validar existencia</td>
 </tr>
 <tr>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
 <td>Guía de inspección</td>
 <td>DOC-GUIA-INSPECCION</td>
 <td>Sí</td>
@@ -337,7 +366,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Debe coincidir con la placa</td>
 </tr>
 <tr>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
 <td>Boleta de cargo automático o PDM</td>
 <td>DOC-CARGO-AUTOMATICO-PDM</td>
 <td>Condicional</td>
@@ -345,7 +374,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Aplica según forma de pago</td>
 </tr>
 <tr>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
 <td>Cotización</td>
 <td>DOC-COTIZACION-AUT</td>
 <td>Condicional</td>
@@ -353,7 +382,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Si no viene, puede cargarla revisión</td>
 </tr>
 <tr>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">11</td>
 <td>Fotos</td>
 <td>DOC-FOTOS</td>
 <td>Condicional</td>
@@ -361,7 +390,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Según solicitud o comprobante</td>
 </tr>
 <tr>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
 <td>Revisión técnica</td>
 <td>DOC-REVISION-TECNICA</td>
 <td>Condicional</td>
@@ -369,15 +398,23 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Puede venir física o indicada en guía</td>
 </tr>
 <tr>
-<td style="text-align: right;">11</td>
-<td>Deber de información</td>
-<td>DOC-DEBER-INFORMACION</td>
+<td style="text-align: right;">13</td>
+<td>Deber de información - parte 1</td>
+<td>DOC-DEBER-INFORMACION-P1</td>
 <td>Sí</td>
 <td>ROL-CAD</td>
 <td>Validar existencia</td>
 </tr>
 <tr>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">14</td>
+<td>Deber de información - parte 2</td>
+<td>DOC-DEBER-INFORMACION-P2</td>
+<td>Sí</td>
+<td>ROL-CAD</td>
+<td>Validar existencia</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
 <td>Perfeccionamiento</td>
 <td>DOC-PERFECCIONAMIENTO</td>
 <td>Condicional</td>
@@ -385,7 +422,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Se utiliza para el cierre del trámite</td>
 </tr>
 <tr>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">16</td>
 <td>Comprobante de entrega</td>
 <td>DOC-COMPROBANTE-ENTREGA</td>
 <td>Sí</td>
@@ -1185,7 +1222,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 <tr>
 <td>VAL-DOC-003</td>
-<td>Debe existir deber de información</td>
+<td>Deben existir las dos páginas del deber de información</td>
 <td>ROL-CAD</td>
 <td>Solicitar documento faltante</td>
 </tr>
@@ -1480,15 +1517,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Cerrar trámite.</li>
 <li>Enviar condiciones.</li>
 </ol>
-<h2 id="13-observaciones-funcionales">13. Observaciones funcionales<a class="headerlink" href="#13-observaciones-funcionales" title="Permanent link">&para;</a></h2>
-<ul>
-<li>La devolución al agente se realiza vía email. El tramite queda en pendientes del CAD hasta que el agente suba los documentos faltantes.</li>
-<li>Las devoluciones deberían incluir un mensaje con:</li>
-<li>motivo tipificado;</li>
-<li>observación libre;</li>
-<li>Se considera un tramite para cobrar su digitación si:</li>
-</ul>
-<h2 id="14-historial-de-cambios">14. Historial de cambios<a class="headerlink" href="#14-historial-de-cambios" title="Permanent link">&para;</a></h2>
+<h2 id="13-historial-de-cambios">13. Historial de cambios<a class="headerlink" href="#13-historial-de-cambios" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1505,14 +1534,28 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>2026-07-10</td>
 <td>Equipo funcional</td>
 <td>Primera versión estandarizada</td>
-<td>Sí</td>
+<td>Si</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>2026-07-14</td>
 <td>Equipo funcional</td>
 <td>Se agregó regla de derivación para Valor convenido = Sí</td>
-<td>No</td>
+<td>Si</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>2026-07-20</td>
+<td>Equipo funcional</td>
+<td>Flujo en caso de error en finiquito, correccion luego de digitacion</td>
+<td>Si</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>2026-08-07</td>
+<td>Equipo funcional</td>
+<td>Actualización de versión, fecha y estado de producción en historial</td>
+<td>Si</td>
 </tr>
 </tbody>
 </table>
@@ -1520,8 +1563,8 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
-        <a href="../emision-incendio-comercial/" class="btn btn-neutral float-left" title="Emision Incendio Comercial"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
-        <a href="../../workflows/wf-cad-revision-digitacion-finiquito/" class="btn btn-neutral float-right" title="CAD Revision Digitacion y Finiquito">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../rehabilitacion-RT/" class="btn btn-neutral float-left" title="Rehabilitacion RT"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../variacion-voluntario-automoviles/" class="btn btn-neutral float-right" title="Variación de Automóvil">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -1544,10 +1587,10 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../emision-incendio-comercial/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+      <span><a href="../rehabilitacion-RT/" style="color: #fcfcfc">&laquo; Anterior</a></span>
     
     
-      <span><a href="../../workflows/wf-cad-revision-digitacion-finiquito/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
+      <span><a href="../variacion-voluntario-automoviles/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
     
   </span>
 </div>

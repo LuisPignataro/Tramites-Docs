@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="es" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Plan Familiar - Documentacion de Tramites</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Plan Familiar";
+        var mkdocs_page_input_path = "tramites\\plan-familiar.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/yaml.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/languages/csharp.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Documentacion de Tramites
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Buscar documentos" aria-label="Buscar documentos" title="Escriba el término de búsqueda aquí" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegación">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Inicio</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tramites</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-hogar-comprensivo/">Emision Hogar Comprensivo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-hogar-seguro-2000/">Emision Hogar Seguro 2000</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-incendio-comercial/">Emision Incendio Comercial</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-RT/">Emision RT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rehabilitacion-RT/">Rehabilitacion RT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../emision-voluntario-automoviles/">Emision Voluntario Automoviles</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../variacion-voluntario-automoviles/">Variación de Automóvil</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Plan Familiar</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-resumen">1. Resumen</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-rol-cad-primer-paso">2. ROL-CAD, primer paso</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-rol-revision">3. ROL-REVISION</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-rol-tramites-sede">4. ROL-TRAMITES, sede</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-rol-finiquito">5. ROL-FINIQUITO</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-diagrama-del-flujo-para-usuarios">6. Diagrama del flujo para usuarios</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-documentos">7. Documentos</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-datos-del-tramite">8. Datos del trámite</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#81-datos-generales">8.1 Datos generales</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#82-datos-del-fundador">8.2 Datos del fundador</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#83-emisiones-y-variaciones">8.3 Emisiones y variaciones</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#84-gestion-en-sede">8.4 Gestión en sede</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#85-comentarios">8.5 Comentarios</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-pasos-operativos-por-rol">9. Pasos operativos por rol</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#91-rol-cad">9.1 ROL-CAD</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#entrada">Entrada</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tareas">Tareas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#salidas-posibles">Salidas posibles</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#92-rol-revision">9.2 ROL-REVISION</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#entrada_1">Entrada</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tareas_1">Tareas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#salidas-posibles_1">Salidas posibles</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#93-rol-tramites">9.3 ROL-TRAMITES</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#entrada_2">Entrada</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tareas_2">Tareas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#salidas-posibles_2">Salidas posibles</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#94-rol-finiquito">9.4 ROL-FINIQUITO</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#entrada_3">Entrada</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#tareas_3">Tareas</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#salidas-posibles_3">Salidas posibles</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-historial-de-cambios">10. Historial de cambios</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../generico_en_digitacion/">Tramite Generico en Digitacion</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../generico_en_sede/">Tramite Generico en Sede</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Workflows</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../workflows/wf-cad-revision-digitacion-finiquito/">CAD Revision Digitacion y Finiquito</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Catalogos</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../catalogos/catalogos-documentos/">Documentos</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menú de navegación en móvil">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Documentacion de Tramites</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Documentos"></a></li>
+          <li class="breadcrumb-item">Tramites</li>
+      <li class="breadcrumb-item active">Plan Familiar</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="plan-familiar">Plan Familiar<a class="headerlink" href="#plan-familiar" title="Permanent link">&para;</a></h1>
+<h2 id="1-resumen">1. Resumen<a class="headerlink" href="#1-resumen" title="Permanent link">&para;</a></h2>
+<p>El trámite de <strong>Plan Familiar</strong> permite gestionar una solicitud asociada a un plan para el núcleo familiar.</p>
+<p>El trámite ingresa al <strong>ROL-CAD</strong>. CAD revisa los documentos adjuntos, si los hay, registra los datos relevantes y crea el trámite en el sistema. Después de CAD, el trámite pasa primero a <strong>ROL-REVISION</strong>.</p>
+<p>ROL-REVISION puede enviar la solicitud a la sede mediante ROL-TRAMITES o devolverla a CAD cuando considere necesaria información adicional o existan datos que corregir. En sede, el trámite continúa según el flujo descrito en este documento.</p>
+<h2 id="2-rol-cad-primer-paso">2. ROL-CAD, primer paso<a class="headerlink" href="#2-rol-cad-primer-paso" title="Permanent link">&para;</a></h2>
+<p>Los documentos quedan a consideración del operador; no hay documentos mínimos requeridos.</p>
+<ul>
+<li>CAD revisa y conserva asociados al trámite los documentos que se hayan recibido.</li>
+<li>CAD puede solicitar documentación adicional si la considera necesaria y mantener la solicitud en espera.</li>
+<li>CAD revisa los datos extraídos con el asistente para crear trámites y valida la consistencia de la información.</li>
+<li>Después de completar la creación y validación inicial, CAD envía el trámite a ROL-REVISION.</li>
+</ul>
+<h2 id="3-rol-revision">3. ROL-REVISION<a class="headerlink" href="#3-rol-revision" title="Permanent link">&para;</a></h2>
+<p>ROL-REVISION realiza la revisión técnica y administrativa del trámite.</p>
+<p>El revisor carga o confirma los siguientes campos:</p>
+<ul>
+<li>Datos del fundador.</li>
+<li>Vigencia desde.</li>
+<li>Vigencia hasta.</li>
+<li>Demás datos del trámite descritos en la sección 8.</li>
+</ul>
+<p>Las acciones posibles son:</p>
+<ul>
+<li><strong>Enviar a sede:</strong> deriva el trámite a ROL-TRAMITES.</li>
+<li><strong>Devolver a CAD:</strong> devuelve el trámite a ROL-CAD cuando considere necesaria información adicional o existan datos inconsistentes.</li>
+</ul>
+<p>Los trámites devueltos a ROL-CAD quedan en pendientes hasta que CAD realice las correcciones y vuelva a enviarlos a revisión.</p>
+<h2 id="4-rol-tramites-sede">4. ROL-TRAMITES, sede<a class="headerlink" href="#4-rol-tramites-sede" title="Permanent link">&para;</a></h2>
+<p>Antes de llegar a sede, el sistema genera los documentos consolidados necesarios para la gestión en ROL-TRAMITES.</p>
+<p>Una vez enviado por ROL-REVISION, ROL-TRAMITES recibe el trámite en sede.</p>
+<ul>
+<li>ROL-TRAMITES completa los campos <strong>Referencia</strong> y <strong>Enlase</strong> para relacionar el trámite con la aseguradora.</li>
+<li>El trámite permanece en <strong>Pendientes</strong> mientras se completa la gestión.</li>
+<li>ROL-TRAMITES completa el campo <strong>Contrato</strong> antes de enviar el trámite a ROL-FINIQUITO.</li>
+<li>Puede devolver el trámite a ROL-REVISION si considera necesaria información adicional o detecta datos inconsistentes.</li>
+<li>Una vez finalizada la gestión, envía el trámite únicamente a ROL-FINIQUITO.</li>
+</ul>
+<h2 id="5-rol-finiquito">5. ROL-FINIQUITO<a class="headerlink" href="#5-rol-finiquito" title="Permanent link">&para;</a></h2>
+<p>ROL-FINIQUITO es automático.</p>
+<ul>
+<li>Busca todos los trámites de Plan Familiar que pertenecen a la solicitud.</li>
+<li>Copia el campo <strong>Contrato</strong> y su valor desde el trámite procesado a los trámites relacionados que estén pendientes.</li>
+<li>Marca la solicitud como cerrada.</li>
+<li>Envía los trámites pendientes de Plan Familiar a su destino y deja trazabilidad del cierre.</li>
+</ul>
+<h2 id="6-diagrama-del-flujo-para-usuarios">6. Diagrama del flujo para usuarios<a class="headerlink" href="#6-diagrama-del-flujo-para-usuarios" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+  INICIO(["Inicio"]) --&gt; CAD["1. ROL-CAD"]
+
+  CAD --&gt;|"Información adicional necesaria: devuelve al agente"| AGENTE["Agente completa información"]
+  AGENTE --&gt; CAD
+  CAD --&gt;|"Validación inicial completada"| REVISION["2. ROL-REVISION"]
+
+  REVISION --&gt;|"Mantener en revisión"| REVISION_PEND["2.1 Revisión pendiente"]
+  REVISION_PEND --&gt;|"Mantener"| REVISION_PEND
+  REVISION_PEND --&gt;|"Devolver a CAD"| CAD
+  REVISION --&gt;|"Devolver a CAD"| CAD
+  REVISION_PEND --&gt;|"Enviar a sede"| TRAMITES["3. ROL-TRAMITES / SEDE"]
+  REVISION --&gt;|"Enviar a sede"| TRAMITES
+
+  TRAMITES --&gt;|"Completar Referencia y Enlase&lt;br/&gt;Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
+  TRAMITES_PEND --&gt;|"Mantener"| TRAMITES_PEND
+  TRAMITES_PEND --&gt;|"Información adicional o datos por corregir"| REVISION
+  TRAMITES --&gt;|"Información adicional o datos por corregir"| REVISION
+  TRAMITES_PEND --&gt;|"Contrato completado&lt;br/&gt;Enviar a Finiquito"| FINIQUITO["4. ROL-FINIQUITO&lt;br/&gt;(automático)"]
+
+  FINIQUITO --&gt; BUSCAR["Buscar trámites de Plan Familiar&lt;br/&gt;pendientes de la misma solicitud"]
+  BUSCAR --&gt; COPIAR["Copiar Contrato a los&lt;br/&gt;trámites relacionados pendientes"]
+  COPIAR --&gt; CERRAR["Cerrar la solicitud&lt;br/&gt;y enviar los trámites a su destino"]
+  CERRAR --&gt; CIERRE(["Flujo finalizado"])</code></pre>
+<h2 id="7-documentos">7. Documentos<a class="headerlink" href="#7-documentos" title="Permanent link">&para;</a></h2>
+<p>No hay documentos mínimos requeridos. El operador determina qué documentos son necesarios para cada gestión. Los documentos recibidos se conservan asociados al trámite.</p>
+<h2 id="8-datos-del-tramite">8. Datos del trámite<a class="headerlink" href="#8-datos-del-tramite" title="Permanent link">&para;</a></h2>
+<p>Se reutilizan los campos existentes compatibles. Los campos nuevos se identifican con el prefijo <code>PlanFamiliar</code>.</p>
+<h3 id="81-datos-generales">8.1 Datos generales<a class="headerlink" href="#81-datos-generales" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Campo</th>
+<th>Label</th>
+<th>Tipo de dato</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLAN FAMILIAR</td>
+<td><code>PlanFamiliar.Modalidad</code></td>
+<td>Modalidad</td>
+<td>List</td>
+<td>Plan Familiar, Colectivo o Flotilla</td>
+</tr>
+<tr>
+<td>PLAN FAMILIAR</td>
+<td><code>PlanFamiliar.Moneda</code></td>
+<td>Moneda</td>
+<td>List</td>
+<td>Colones o dólares</td>
+</tr>
+<tr>
+<td>PLAN FAMILIAR</td>
+<td><code>Vigencia.Desde</code></td>
+<td>Vigencia desde</td>
+<td>Date</td>
+<td>Fecha inicial de vigencia</td>
+</tr>
+<tr>
+<td>PLAN FAMILIAR</td>
+<td><code>Vigencia.Hasta</code></td>
+<td>Vigencia hasta</td>
+<td>Date</td>
+<td>Fecha final de vigencia</td>
+</tr>
+<tr>
+<td>PLAN FAMILIAR</td>
+<td><code>PlanFamiliar.Bonificacion</code></td>
+<td>Bonificación</td>
+<td>Text</td>
+<td>Bonificación correspondiente al trámite</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-datos-del-fundador">8.2 Datos del fundador<a class="headerlink" href="#82-datos-del-fundador" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Campo</th>
+<th>Label</th>
+<th>Tipo de dato</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FUNDADOR</td>
+<td><code>PlanFamiliar.Fundador.Nombre</code></td>
+<td>Nombre del fundador</td>
+<td>Text</td>
+<td>Nombre del fundador</td>
+</tr>
+<tr>
+<td>FUNDADOR</td>
+<td><code>PlanFamiliar.Fundador.TipoIdentificacion</code></td>
+<td>Tipo de cédula</td>
+<td>List</td>
+<td>Tipo de identificación del fundador</td>
+</tr>
+<tr>
+<td>FUNDADOR</td>
+<td><code>PlanFamiliar.Fundador.Identificacion</code></td>
+<td>Número de cédula</td>
+<td>Text</td>
+<td>Número de identificación del fundador</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-emisiones-y-variaciones">8.3 Emisiones y variaciones<a class="headerlink" href="#83-emisiones-y-variaciones" title="Permanent link">&para;</a></h3>
+<p>Cada campo de notas permite registrar los datos correspondientes a las emisiones o variaciones de la solicitud.</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Campo</th>
+<th>Label</th>
+<th>Tipo de dato</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EMISIONES</td>
+<td><code>PlanFamiliar.Emisiones</code></td>
+<td>Emisiones</td>
+<td>Text (notas)</td>
+<td>Nombre, placa y parentesco o afinidad</td>
+</tr>
+<tr>
+<td>VARIACIONES</td>
+<td><code>PlanFamiliar.Variaciones</code></td>
+<td>Variaciones</td>
+<td>Text (notas)</td>
+<td>Póliza, nombre, placa y parentesco o afinidad</td>
+</tr>
+</tbody>
+</table>
+<h3 id="84-gestion-en-sede">8.4 Gestión en sede<a class="headerlink" href="#84-gestion-en-sede" title="Permanent link">&para;</a></h3>
+<p>Los siguientes campos se completan durante la gestión en ROL-TRAMITES:</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Campo</th>
+<th>Label</th>
+<th>Tipo de dato</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GESTIÓN EN SEDE</td>
+<td><code>PlanFamiliar.Referencia</code></td>
+<td>Referencia</td>
+<td>Text</td>
+<td>Referencia de seguimiento del trámite ante la aseguradora</td>
+</tr>
+<tr>
+<td>GESTIÓN EN SEDE</td>
+<td><code>PlanFamiliar.Enlase</code></td>
+<td>Enlase</td>
+<td>Text</td>
+<td>Enlace o identificador para relacionar el trámite con la aseguradora</td>
+</tr>
+<tr>
+<td>GESTIÓN EN SEDE</td>
+<td><code>PlanFamiliar.Contrato</code></td>
+<td>Contrato</td>
+<td>Text</td>
+<td>Número o identificador del contrato que se propaga a los trámites relacionados</td>
+</tr>
+</tbody>
+</table>
+<h3 id="85-comentarios">8.5 Comentarios<a class="headerlink" href="#85-comentarios" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Campo</th>
+<th>Label</th>
+<th>Tipo de dato</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OBSERVACIONES</td>
+<td><code>Observaciones</code></td>
+<td>Comentarios</td>
+<td>Text (notas)</td>
+<td>Comentarios generales del trámite</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-pasos-operativos-por-rol">9. Pasos operativos por rol<a class="headerlink" href="#9-pasos-operativos-por-rol" title="Permanent link">&para;</a></h2>
+<h3 id="91-rol-cad">9.1 ROL-CAD<a class="headerlink" href="#91-rol-cad" title="Permanent link">&para;</a></h3>
+<h4 id="entrada">Entrada<a class="headerlink" href="#entrada" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Solicitud inicial.</li>
+<li>Documentos adjuntos, si los hay.</li>
+<li>Datos capturados o extraídos automáticamente.</li>
+</ul>
+<h4 id="tareas">Tareas<a class="headerlink" href="#tareas" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Revisar los documentos recibidos y solicitar otros si se consideran necesarios.</li>
+<li>Confirmar que los documentos recibidos quedaron asociados al trámite.</li>
+<li>Validar la consistencia de los datos.</li>
+<li>Crear el trámite y completar los datos faltantes.</li>
+<li>Enviar el trámite a ROL-REVISION.</li>
+</ol>
+<h4 id="salidas-posibles">Salidas posibles<a class="headerlink" href="#salidas-posibles" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Próximo rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Información adicional necesaria</td>
+<td>Agente</td>
+</tr>
+<tr>
+<td>Validación inicial completada</td>
+<td>ROL-REVISION</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-rol-revision">9.2 ROL-REVISION<a class="headerlink" href="#92-rol-revision" title="Permanent link">&para;</a></h3>
+<h4 id="entrada_1">Entrada<a class="headerlink" href="#entrada_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Trámite creado por ROL-CAD.</li>
+<li>Documentos asociados, si los hay.</li>
+<li>Datos del trámite.</li>
+</ul>
+<h4 id="tareas_1">Tareas<a class="headerlink" href="#tareas_1" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Revisar los documentos disponibles y los datos técnicos.</li>
+<li>Cargar o confirmar los datos del fundador.</li>
+<li>Cargar Vigencia Desde y Vigencia Hasta.</li>
+<li>Confirmar los demás datos del trámite descritos en la sección 8.</li>
+<li>Enviar a ROL-TRAMITES o devolver a ROL-CAD.</li>
+</ol>
+<h4 id="salidas-posibles_1">Salidas posibles<a class="headerlink" href="#salidas-posibles_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Próximo rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revisión pendiente</td>
+<td>ROL-REVISION</td>
+</tr>
+<tr>
+<td>Información adicional necesaria o datos por corregir</td>
+<td>ROL-CAD</td>
+</tr>
+<tr>
+<td>Revisión aprobada para sede</td>
+<td>ROL-TRAMITES</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-rol-tramites">9.3 ROL-TRAMITES<a class="headerlink" href="#93-rol-tramites" title="Permanent link">&para;</a></h3>
+<h4 id="entrada_2">Entrada<a class="headerlink" href="#entrada_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Trámite aprobado por ROL-REVISION.</li>
+<li>Datos del trámite revisados.</li>
+<li>Documentos asociados, si los hay.</li>
+</ul>
+<h4 id="tareas_2">Tareas<a class="headerlink" href="#tareas_2" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Gestionar la solicitud en los sistemas del INS.</li>
+<li>Completar los campos Referencia y Enlase.</li>
+<li>Mantener el trámite en Pendientes hasta completar la gestión.</li>
+<li>Completar el campo Contrato.</li>
+<li>Enviar a ROL-REVISION cuando se requiera información adicional o corregir datos.</li>
+<li>Enviar a ROL-FINIQUITO una vez finalizada la gestión.</li>
+</ol>
+<h4 id="salidas-posibles_2">Salidas posibles<a class="headerlink" href="#salidas-posibles_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Próximo rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestión pendiente</td>
+<td>ROL-TRAMITES</td>
+</tr>
+<tr>
+<td>Información adicional necesaria o datos por corregir</td>
+<td>ROL-REVISION</td>
+</tr>
+<tr>
+<td>Gestión completada con Contrato informado</td>
+<td>ROL-FINIQUITO</td>
+</tr>
+</tbody>
+</table>
+<h3 id="94-rol-finiquito">9.4 ROL-FINIQUITO<a class="headerlink" href="#94-rol-finiquito" title="Permanent link">&para;</a></h3>
+<h4 id="entrada_3">Entrada<a class="headerlink" href="#entrada_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Solicitud gestionada por sede.</li>
+<li>Trámite con los campos Referencia, Enlase y Contrato completos.</li>
+</ul>
+<h4 id="tareas_3">Tareas<a class="headerlink" href="#tareas_3" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Identificar los trámites de Plan Familiar pendientes que pertenecen a la misma solicitud.</li>
+<li>Copiar el campo Contrato y su valor a los trámites relacionados pendientes.</li>
+<li>Enviar los trámites pendientes de Plan Familiar a su destino.</li>
+<li>Marcar la solicitud como cerrada y dejar trazabilidad.</li>
+</ol>
+<h4 id="salidas-posibles_3">Salidas posibles<a class="headerlink" href="#salidas-posibles_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finiquito completado</td>
+<td>Solicitud cerrada; trámites enviados a su destino</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-historial-de-cambios">10. Historial de cambios<a class="headerlink" href="#10-historial-de-cambios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Autor</th>
+<th>Cambio</th>
+<th>En Producción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.2</td>
+<td>2026-12-29</td>
+<td>Equipo funcional</td>
+<td>Incorporación de Contrato, Referencia y Enlase, y actualización del flujo de Finiquito</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2026-12-29</td>
+<td>Equipo funcional</td>
+<td>Actualización de campos y documentos del Plan Familiar</td>
+<td>No</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>2026-12-17</td>
+<td>Equipo funcional</td>
+<td>Primera versión del Plan Familiar</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navegación de pie de página">
+        <a href="../variacion-voluntario-automoviles/" class="btn btn-neutral float-left" title="Variación de Automóvil"><span class="icon icon-circle-arrow-left"></span> Anterior</a>
+        <a href="../generico_en_digitacion/" class="btn btn-neutral float-right" title="Tramite Generico en Digitacion">Siguiente <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Construído con <a href="https://www.mkdocs.org/">MkDocs</a> usando un <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a> provisto por <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versiones">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../variacion-voluntario-automoviles/" style="color: #fcfcfc">&laquo; Anterior</a></span>
+    
+    
+      <span><a href="../generico_en_digitacion/" style="color: #fcfcfc">Siguiente &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../javascripts/mermaid-init.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
