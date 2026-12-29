@@ -31,6 +31,7 @@ En el futuro los Agentes podrán ingresar solicitudes directamente al sistema, e
 - [Emision RT](tramites/emision-RT.md)
 - [Emision Voluntario Automoviles](tramites/emision-voluntario-automoviles.md)
 - [Variación de Automóvil](tramites/variacion-voluntario-automoviles.md)
+- [Plan Familiar](tramites/plan-familiar.md)
 
 ### Workflows
 
