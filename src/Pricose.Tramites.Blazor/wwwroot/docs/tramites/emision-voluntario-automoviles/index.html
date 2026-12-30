@@ -90,7 +90,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#84-datos-del-riesgo-vehiculo">8.4 Datos del riesgo / vehículo</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#85-aspectos-relacionados-al-riesgo">8.5 Aspectos relacionados al riesgo</a>
+    <li class="toctree-l2"><a class="reference internal" href="#85-aspectos-relacionados-con-el-riesgo">8.5 Aspectos relacionados con el riesgo</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#86-forma-de-aseguramiento-deducibles-y-vigencia">8.6 Forma de aseguramiento, deducibles y vigencia</a>
     </li>
@@ -214,8 +214,8 @@
 <p>El trámite de <strong>Emisión de Automóvil</strong> permite la emisión por ROL-DIGITACION o ROL-TRAMITES.</p>
 <p>El trámite ingresa como una <strong>solicitud</strong> al rol <strong>CAD - Centro de Atención Digital</strong>. CAD valida la documentación recibida, extrae datos relevantes y crea el trámite en el sistema.</p>
 <h2 id="2-rol-cad-primer-paso">2. ROL-CAD primer paso<a class="headerlink" href="#2-rol-cad-primer-paso" title="Permanent link">&para;</a></h2>
-<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntados los documentos requeridos. CAD puede devolver la solicitud al agente o solicitante para que complete la documentación.</p>
-<p>Si los documentos minimos requeridos están presentes se hace una revisón de los datos extraídos y se valida la consistencia de la información. El sistema aplica reglas de derivación para determinar el próximo rol que debe intervenir.</p>
+<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntado los documentos requeridos. CAD puede devolver la solicitud al agente o solicitante para que complete la documentación.</p>
+<p>Si los documentos mínimos requeridos están presentes se hace una revisión de los datos extraídos y se valida la consistencia de la información. El sistema aplica reglas de derivación para determinar el próximo rol que debe intervenir.</p>
 <h3 id="reglas-de-derivacion-posibles">Reglas de derivación posibles:<a class="headerlink" href="#reglas-de-derivacion-posibles" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Vigencia.Periodo = Corto Plazo → ROL-TRAMITES</li>
@@ -228,7 +228,7 @@
 <p>ROL-REVISION valida la información técnica, completa la cotización si no fue adjuntada.</p>
 <ul>
 <li>
-<p>Si no existe DOC-COTIZACION-AUT, el revisor debe cotizar y subir el documento. El tramite se envia al sistema para ser procesado y derivado a ROL-REVISION cuando esté listo.</p>
+<p>Si no existe DOC-COTIZACION-AUT, el revisor debe cotizar y subir el documento. El trámite se envía al sistema para ser procesado y derivado a ROL-REVISION cuando esté listo.</p>
 </li>
 <li>
 <p>Si la cotización existe, el revisor valida la información técnica y el interés asegurable. Si todo es correcto, ➜ <strong>ENVÍA</strong> a ROL-DIGITACION.</p>
@@ -238,17 +238,17 @@
 </li>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la póliza ya fue digitada.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="3b-sede-rol-tramites">3.b Sede ROL-TRAMITES<a class="headerlink" href="#3b-sede-rol-tramites" title="Permanent link">&para;</a></h2>
-<p>ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
+<p>ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
 <ul>
-<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del tramite.</li>
-<li>Los tramites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</li>
+<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del trámite.</li>
+<li>Los trámites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</li>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO una vez emitida la póliza e ingresado el número de póliza.</li>
 </ul>
 <h2 id="4-digitacion-rol-digitacion">4. Digitación ROL-DIGITACION<a class="headerlink" href="#4-digitacion-rol-digitacion" title="Permanent link">&para;</a></h2>
-<p>Digita la póliza en los sistemas del INS, puede ingrear el <strong>número de poliza</strong>.</p>
+<p>Digita la póliza en los sistemas del INS, puede ingresar el <strong>número de póliza</strong>.</p>
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-REVISION para validación final.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-REVISION si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</li>
@@ -379,7 +379,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>DOC-COTIZACION-AUT</td>
 <td>Condicional</td>
 <td>ROL-CAD / ROL-REVISION</td>
-<td>Si no viene, puede cargarla revisión</td>
+<td>Si no viene, la revisión puede cargarla</td>
 </tr>
 <tr>
 <td style="text-align: right;">11</td>
@@ -453,23 +453,23 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Fecha de ingreso o firma de solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder a Emisión</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>PolizaMadre</code></td>
 <td>Póliza Colectiva</td>
 <td>Text</td>
 <td>Aplica si pertenece a póliza colectiva</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
-<td>Poliza</td>
+<td>Póliza</td>
 <td>Text</td>
 <td>Número de póliza si corresponde</td>
 </tr>
@@ -742,7 +742,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>DATOS DEL RIESGO</td>
 <td><code>Riesgo.NroMotor</code></td>
-<td>Nro Motor</td>
+<td>N.º de motor</td>
 <td>Text</td>
 <td>Número de motor</td>
 </tr>
@@ -770,7 +770,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>DATOS DEL RIESGO</td>
 <td><code>Riesgo.ActualizacionAutomatica</code></td>
-<td>Actualizacion monto</td>
+<td>Actualización monto</td>
 <td>List</td>
 <td>Sí / No</td>
 </tr>
@@ -797,7 +797,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 </tbody>
 </table>
-<h2 id="85-aspectos-relacionados-al-riesgo">8.5 Aspectos relacionados al riesgo<a class="headerlink" href="#85-aspectos-relacionados-al-riesgo" title="Permanent link">&para;</a></h2>
+<h2 id="85-aspectos-relacionados-con-el-riesgo">8.5 Aspectos relacionados con el riesgo<a class="headerlink" href="#85-aspectos-relacionados-con-el-riesgo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -810,56 +810,56 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </thead>
 <tbody>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Riesgo.InteresAsegurable</code></td>
 <td>Interés asegurable</td>
 <td>List</td>
 <td>Dato que debe validar revisión</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Nombre</code></td>
 <td>Acreedor</td>
 <td>Text</td>
 <td>Aplica si existe acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Identificacion</code></td>
 <td>Id Acreedor</td>
 <td>Text</td>
 <td>Identificación del acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.TipoIdentificacion</code></td>
 <td>Tipo de Identificación Acreedor</td>
 <td>List</td>
 <td>Catálogo del sistema</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Monto</code></td>
 <td>Acreedor Monto</td>
 <td>Number</td>
 <td>Monto acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Porcentaje</code></td>
 <td>Porcentaje Acreencia</td>
 <td>Number</td>
 <td>Porcentaje de acreencia</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Conductor.Nombre</code></td>
 <td>Conductor Habitual</td>
 <td>Text</td>
 <td>Aplica si se informa conductor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Conductor.Identificacion</code></td>
 <td>Id Conductor</td>
 <td>Text</td>
@@ -950,14 +950,14 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </thead>
 <tbody>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
 <td>Debe tomarse del sistema</td>
 </tr>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>ConductoDeCobro</code></td>
 <td>Conducto de cobro</td>
 <td>List</td>
@@ -1183,7 +1183,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>OBSERVACIONES</td>
 <td><code>Fotografias</code></td>
-<td>Fotografias</td>
+<td>Fotografías</td>
 <td>List</td>
 <td>Sí, No, No se requieren</td>
 </tr>
@@ -1240,7 +1240,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 <tr>
 <td>VAL-DOC-006</td>
-<td>Debe existir cotizacion</td>
+<td>Debe existir cotización</td>
 <td>ROL-REVISOR ROL-TRAMITES</td>
 <td>Cargar el documento - ROL-TRAMITES opcional</td>
 </tr>
@@ -1317,14 +1317,14 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>RULE-EXONERADO</td>
 <td>Vehículo exonerado de impuestos = Sí</td>
-<td>VALIDACION MANUAL</td>
+<td>VALIDACIÓN MANUAL</td>
 <td>ROL-DIGITACION</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>RULE-EXTRA-PRIMA-REPUESTOS</td>
 <td>Paga extra prima en repuestos = Sí</td>
-<td>VALIDACION MANUAL</td>
+<td>VALIDACIÓN MANUAL</td>
 <td>ROL-DIGITACION</td>
 <td style="text-align: right;"></td>
 </tr>
@@ -1338,21 +1338,21 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>RULE-ACREEDOR</td>
 <td>Cuenta con acreedor = Sí</td>
-<td>VALIDACION MANUAL</td>
+<td>VALIDACIÓN MANUAL</td>
 <td>ROL-DIGITACION</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>RULE-BENEFICIARIO</td>
 <td>Cuenta con beneficiario = Sí</td>
-<td>VALIDACION MANUAL</td>
+<td>VALIDACIÓN MANUAL</td>
 <td>ROL-DIGITACION</td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>RULE-CONDUCTOR-HABITUAL</td>
 <td>Cuenta con conductor habitual = Sí</td>
-<td>VALIDACION MANUAL</td>
+<td>VALIDACIÓN MANUAL</td>
 <td>ROL-DIGITACION</td>
 <td style="text-align: right;"></td>
 </tr>
@@ -1365,7 +1365,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Solicitud inicial.</li>
 <li>Documentos adjuntos.</li>
 <li>Datos capturados o extraídos automáticamente.</li>
-<li>Revisiones de consistencia y documentos antes de crear tramite.</li>
+<li>Revisiones de consistencia y documentos antes de crear trámite.</li>
 </ul>
 <h4 id="tareas">Tareas<a class="headerlink" href="#tareas" title="Permanent link">&para;</a></h4>
 <ol>
@@ -1426,7 +1426,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </thead>
 <tbody>
 <tr>
-<td>Digitacion aprobada</td>
+<td>Digitación aprobada</td>
 <td>ROL-FINIQUITO</td>
 </tr>
 <tr>
@@ -1450,7 +1450,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Tomar datos desde el sistema.</li>
 <li>Cargar datos en sistemas del INS, copiando y pegando cuando sea posible.</li>
 <li>Digitar la póliza.</li>
-<li>Ingresar el numero de poliza asignado.</li>
+<li>Ingresar el número de póliza asignado.</li>
 <li>Enviar a revisión final.</li>
 </ol>
 <h4 id="salidas-posibles_2">Salidas posibles<a class="headerlink" href="#salidas-posibles_2" title="Permanent link">&para;</a></h4>
@@ -1464,11 +1464,11 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tbody>
 <tr>
 <td>Póliza digitada</td>
-<td>ROL-REVISIÓN</td>
+<td>ROL-REVISION</td>
 </tr>
 <tr>
 <td>Error detectado</td>
-<td>ROL-REVISIÓN</td>
+<td>ROL-REVISION</td>
 </tr>
 </tbody>
 </table>
@@ -1476,7 +1476,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <h4 id="entrada_3">Entrada<a class="headerlink" href="#entrada_3" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Trámite digitado por ROL-DIGITACION.</li>
-<li>Numero de poliza digitada.</li>
+<li>Número de póliza digitada.</li>
 </ul>
 <h4 id="tareas_3">Tareas<a class="headerlink" href="#tareas_3" title="Permanent link">&para;</a></h4>
 <ol>
@@ -1484,7 +1484,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Enviar a finiquito si todo es correcto.</li>
 <li>Devolver a digitación si hay errores.</li>
 </ol>
-<p>(en el futuro, crear nuevo tramite para sede si se requiere revisión especial)</p>
+<p>(en el futuro, crear nuevo trámite para sede si se requiere revisión especial)</p>
 <h4 id="salidas-posibles_3">Salidas posibles<a class="headerlink" href="#salidas-posibles_3" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -1507,7 +1507,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <h3 id="115-finiquito">11.5 Finiquito<a class="headerlink" href="#115-finiquito" title="Permanent link">&para;</a></h3>
 <h4 id="entrada_4">Entrada<a class="headerlink" href="#entrada_4" title="Permanent link">&para;</a></h4>
 <ul>
-<li>Poliza en SIP.</li>
+<li>Póliza en SIP.</li>
 <li>Póliza verificada.</li>
 <li>Datos coincidentes.</li>
 </ul>
@@ -1534,28 +1534,28 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>2026-07-10</td>
 <td>Equipo funcional</td>
 <td>Primera versión estandarizada</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>2026-07-14</td>
 <td>Equipo funcional</td>
 <td>Se agregó regla de derivación para Valor convenido = Sí</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.2</td>
 <td>2026-07-20</td>
 <td>Equipo funcional</td>
-<td>Flujo en caso de error en finiquito, correccion luego de digitacion</td>
-<td>Si</td>
+<td>Flujo para errores en finiquito y corrección posterior a la digitación</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.3</td>
 <td>2026-08-07</td>
 <td>Equipo funcional</td>
 <td>Actualización de versión, fecha y estado de producción en historial</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 </tbody>
 </table>

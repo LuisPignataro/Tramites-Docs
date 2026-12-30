@@ -82,7 +82,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#85-prima-y-observaciones">8.5 Prima y observaciones</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#86-datos-de-la-poliza">8.6 Datos de la poliza</a>
+    <li class="toctree-l2"><a class="reference internal" href="#86-datos-de-la-poliza">8.6 Datos de la póliza</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#9-pasos-operativos-por-rol">9. Pasos operativos por rol</a>
         <ul>
@@ -196,11 +196,11 @@
 <p>El trámite de <strong>Emisión de Hogar Seguro 2000</strong> permite la emisión por ROL-DIGITACION.</p>
 <p>El trámite ingresa como una <strong>solicitud</strong> al ROL-CAD <strong>CAD - Centro de Atención Digital</strong>. CAD valida la documentación recibida, extrae datos relevantes y crea el trámite en el sistema.</p>
 <h2 id="2-rol-cad-primer-paso">2. ROL-CAD primer paso<a class="headerlink" href="#2-rol-cad-primer-paso" title="Permanent link">&para;</a></h2>
-<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntados los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
-<p>Si los documentos minimos requeridos están presentes se hace una revisón de los datos extraídos con el <strong>asistente para crear tramites</strong> y se valida la consistencia de la información.</p>
+<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntado los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
+<p>Si los documentos mínimos requeridos están presentes se hace una revisión de los datos extraídos con el <strong>asistente para crear trámites</strong> y se valida la consistencia de la información.</p>
 <ul>
 <li>Obtiene información del registro de bienes inmuebles, descarga la web y adjunta el DOC-REGISTRO-NACIONAL.</li>
-<li>Verifica el numero de Folio y Propietario.</li>
+<li>Verifica el número de Folio y Propietario.</li>
 <li>En caso de que la solicitud diga propietario y no lo sea:</li>
 <li>Si en observaciones indica que está en proceso de traspaso o que es correcto, se permite continuar. (Proceso manual del ROL-CAD)</li>
 <li>↩ <strong>DEVUELVE</strong> al Agente y queda en <strong>Pendientes</strong> mientras el Agente realiza su trabajo.</li>
@@ -208,7 +208,7 @@
 <p>ROL-CAD debe completar los datos faltantes.</p>
 <ul>
 <li>
-<p>Campo Enviar a la sede = si ➜ <strong>ENVÍA</strong> a ROL-TRAMITES.</p>
+<p>Campo Enviar a la sede = sí ➜ <strong>ENVÍA</strong> a ROL-TRAMITES.</p>
 </li>
 <li>
 <p>➜ <strong>ENVÍA</strong> a ROL-REVISION.</p>
@@ -216,31 +216,31 @@
 </ul>
 <h2 id="3a-rol-revision-segundo-paso-revision">3.a ROL-REVISION, segundo paso Revisión<a class="headerlink" href="#3a-rol-revision-segundo-paso-revision" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Si no existe DOC-COTIZACION-HOGAR, el revisor debe cotizar y subir el documento. El tramite se ➜ <strong>ENVÍA</strong> al sistema para ser procesado y derivado nuevamente a ROL-REVISION cuando esté listo.</li>
+<li>Si no existe DOC-COTIZACION-HOGAR, el revisor debe cotizar y subir el documento. El trámite se ➜ <strong>ENVÍA</strong> al sistema para ser procesado y derivado nuevamente a ROL-REVISION cuando esté listo.</li>
 </ul>
 <p>ROL-REVISION valida la información técnica.</p>
 <ul>
 <li>
-<p>Verifica o ingresa la prima total. <strong>a mejorar</strong> definir que prima se debe ingresar y cual se obtiene del INS.</p>
+<p>Verifica o ingresa la prima total. <strong>A mejorar:</strong> definir qué prima se debe ingresar y cuál se obtiene del INS.</p>
 </li>
 <li>
 <p>➜ <strong>ENVÍA</strong> a ROL-DIGITACION para que se digite la póliza en los sistemas del INS.</p>
 </li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="3b-sede-rol-tramites">3.b Sede ROL-TRAMITES<a class="headerlink" href="#3b-sede-rol-tramites" title="Permanent link">&para;</a></h2>
-<p>ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
+<p>ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
 <ul>
-<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del tramite.</li>
+<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del trámite.</li>
 <li>
-<p>Los tramites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
+<p>Los trámites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
 </li>
 <li>
 <p>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO una vez emitida la póliza e ingresado el número de póliza.</p>
 </li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="4-rol-digitacion-cuarto-paso-digitacion">4. ROL-DIGITACION, cuarto paso Digitación<a class="headerlink" href="#4-rol-digitacion-cuarto-paso-digitacion" title="Permanent link">&para;</a></h2>
 <p>Digita la póliza en los sistemas del INS, debe ingresar el <strong>número de póliza</strong>.</p>
@@ -253,25 +253,25 @@
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la póliza ya fue digitada.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-DIGITACION si detecta inconsistencias, con comentarios para que el digitador haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-DIGITACION quedan en <strong>Pendientes</strong> mientras el digitador realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-DIGITACION quedan en <strong>Pendientes</strong> mientras el digitador realiza su trabajo.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="6-rol-finiquito">6. ROL-FINIQUITO<a class="headerlink" href="#6-rol-finiquito" title="Permanent link">&para;</a></h2>
 <p>Lee la póliza vía webservice y la carga en SIP.</p>
-<p><strong>provisorio</strong>: Validar numero de Folio y Prima total.</p>
+<p><strong>provisorio</strong>: Validar número de Folio y Prima total.</p>
 <p>↩ <strong>DEVUELVE</strong> a ROL-REVISION si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</p>
 <ul>
-<li>Envia notificacion al asegurado y al agente.</li>
-<li>Cierra el tramite.</li>
+<li>Envía notificación al asegurado y al agente.</li>
+<li>Cierra el trámite.</li>
 </ul>
 <h2 id="6-diagrama-del-flujo-1-a-5-para-usuarios">6. Diagrama del flujo 1 a 5 para usuarios<a class="headerlink" href="#6-diagrama-del-flujo-1-a-5-para-usuarios" title="Permanent link">&para;</a></h2>
 <p><pre class="mermaid"><code>flowchart TD
   A["1. ROL-CAD recibe la solicitud"] --&gt; B{"Documentación mínima completa?"}
   B --&gt;|"No"| C["ROL-CAD pendientes: 
    - Devolver al agente
-   - Espera documentacion
-   -Vuelve a quien lo remitio
+   - Espera documentación
+   - Vuelve a quien lo remitió
   "]
   B --&gt;|"Sí"| D["ROL-CAD completa datos"]
 
@@ -309,7 +309,7 @@
   N --&gt; O["Trámite finalizado"]
 
 </code></pre>
-** explicar cuando el tramite queda en pendientes de ROL-TRAMITE.</p>
+**Pendiente de explicar cuándo el trámite queda en pendientes de ROL-TRAMITES.</p>
 <h2 id="7-documentos-requeridos">7. Documentos requeridos<a class="headerlink" href="#7-documentos-requeridos" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -385,7 +385,7 @@
 <td>DOC-COTIZACION-HOGAR</td>
 <td>Condicional</td>
 <td>ROL-REVISION</td>
-<td>Si no viene, puede cargarla revisión</td>
+<td>Si no viene, la revisión puede cargarla</td>
 </tr>
 <tr>
 <td style="text-align: right;">8</td>
@@ -420,16 +420,16 @@
 <td>Fecha de ingreso o firma de solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder a Emisión</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
-<td>Poliza</td>
+<td>Póliza</td>
 <td>Text</td>
 <td>Número de póliza si corresponde</td>
 </tr>
@@ -548,12 +548,12 @@
 <tr>
 <td>DATOS DE LA PROPIEDAD</td>
 <td><code>Propiedad.Finca</code></td>
-<td>Nro de Folio o finca</td>
+<td>N.º de folio o finca</td>
 <td>Text</td>
-<td>Numero de folio real o finca</td>
+<td>Número de folio real o finca</td>
 </tr>
 <tr>
-<td>INTERES ASEGURABLE</td>
+<td>INTERÉS ASEGURABLE</td>
 <td><code>InteresAsegurable</code></td>
 <td>Interés Asegurable</td>
 <td>List</td>
@@ -638,7 +638,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="86-datos-de-la-poliza">8.6 Datos de la poliza<a class="headerlink" href="#86-datos-de-la-poliza" title="Permanent link">&para;</a></h2>
+<h2 id="86-datos-de-la-poliza">8.6 Datos de la póliza<a class="headerlink" href="#86-datos-de-la-poliza" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -651,44 +651,44 @@
 </thead>
 <tbody>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>FormaAseguramiento</code></td>
 <td>Forma de Aseguramiento</td>
 <td>List</td>
 <td>Valor Declarado, Primer riesgo absoluto o Valor convenido</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Desde</code></td>
 <td>Vigencia Desde</td>
 <td>Date</td>
 <td>Fecha desde</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Hasta</code></td>
 <td>Vigencia Hasta</td>
 <td>Date</td>
 <td>Fecha hasta</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Periodo</code></td>
 <td>Vigencia</td>
 <td>List</td>
 <td>Anual o Corto Plazo</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
 <td>Debe tomarse del sistema</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>ConductoDeCobro</code></td>
-<td>Via de pago</td>
+<td>Vía de pago</td>
 <td>List</td>
 <td>Cargo Automático o Deducción Mensual</td>
 </tr>
@@ -784,7 +784,7 @@
 <li>Tomar datos desde el sistema.</li>
 <li>Cargar datos en sistemas del INS, preferentemente copiar y pegar.</li>
 <li>Digitar la póliza.</li>
-<li>Registrar resultado, carga numero de poliza.</li>
+<li>Registrar resultado, carga número de póliza.</li>
 <li>Enviar a revisión final.</li>
 </ol>
 <h4 id="salidas-posibles_2">Salidas posibles<a class="headerlink" href="#salidas-posibles_2" title="Permanent link">&para;</a></h4>
@@ -845,7 +845,7 @@
 </ul>
 <h4 id="tareas_4">Tareas<a class="headerlink" href="#tareas_4" title="Permanent link">&para;</a></h4>
 <ol>
-<li>Enviar notificacion al asegurado y al agente.</li>
+<li>Enviar notificación al asegurado y al agente.</li>
 <li>Cerrar trámite.</li>
 <li>Dejar trazabilidad del cierre.</li>
 </ol>
@@ -884,28 +884,28 @@
 <td>2026-07-14</td>
 <td>Equipo funcional</td>
 <td>Primera versión estandarizada</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>2026-07-17</td>
 <td>Equipo funcional</td>
 <td>Copia del flujo definido en Hogar Comprensivo</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.2</td>
 <td>2026-07-20</td>
 <td>Equipo funcional</td>
-<td>Flujo en caso de error en finiquito</td>
-<td>Si</td>
+<td>Flujo para errores en finiquito</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.3</td>
 <td>2026-08-07</td>
 <td>Equipo funcional</td>
 <td>Actualización de versión, fecha y estado de producción en historial</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 </tbody>
 </table>

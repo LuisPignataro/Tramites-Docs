@@ -33,24 +33,24 @@ El trámite de **Emisión de Riesgos de Trabajo** permite la emisión por ROL-DI
 El trámite ingresa como una **solicitud** al ROL-CAD **CAD - Centro de Atención Digital**. CAD valida la documentación recibida, extrae datos relevantes y crea el trámite en el sistema.
 
 ## 2. ROL-CAD primer paso
-El sistema muestra los documentos faltantes en caso de que no se hayan adjuntados los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.
+El sistema muestra los documentos faltantes en caso de que no se hayan adjuntado los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.
 
-Si los documentos minimos requeridos están presentes se hace una revisón de los datos extraídos con el **asistente para crear tramites** y se valida la consistencia de la información.
+Si los documentos mínimos requeridos están presentes se hace una revisión de los datos extraídos con el **asistente para crear trámites** y se valida la consistencia de la información.
 
-- Verifica si la póliza existe en el INS. Completa el campo **"Cuenta con numero de poliza, si o no"**
+- Verifica si la póliza existe en el INS. Completa el campo **"Cuenta con número de póliza, sí o no"**
 
 ROL-CAD debe completar los datos faltantes.
 
-- Campos Enviar a la sede = si ➜ **ENVÍA** a ROL-TRAMITES.
-  - Cuenta con numero de poliza
+- Campos Enviar a la sede = sí ➜ **ENVÍA** a ROL-TRAMITES.
+  - Cuenta con número de póliza
   - RT-Especial Formación técnica Dual (dos Corto Plazo y Permanente)
-  - RT-Sector Publico
+  - RT-Sector Público
 
-- Validacion
-  - Rt-Construcción y RT-Cocechas: Deben tener RT.FormaDePago = corto plazo
-  - RT-Adolescente, RT-Agricola, RT-Hogar, RT-Ocacional, RT-Sector Publico: Deben tener RT.FormaDePago ≠ corto plazo
+- Validación
+  - Rt-Construcción y RT-Cosechas: Deben tener RT.FormaDePago = corto plazo
+  - RT-Adolescente, RT-Agrícola, RT-Hogar, RT-Ocasional, RT-Sector Público: Deben tener RT.FormaDePago ≠ corto plazo
 
-Si no pasa las validaciones el tramite se ↩ **DEVUELVE** y queda en **Pendientes** mientras CAD realiza su trabajo.
+Si no pasa las validaciones el trámite se ↩ **DEVUELVE** y queda en **Pendientes** mientras CAD realiza su trabajo.
 
 - ➜ **ENVÍA** a ROL-REVISION.
 
@@ -60,17 +60,17 @@ ROL-REVISION valida la información técnica.
 
 - ➜ **ENVÍA** a ROL-DIGITACION para que se digite la póliza en los sistemas del INS.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 3.b Sede ROL-TRAMITES
-ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
+ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
 
-- Se debe ingresar el valor **Referencia** para hacer seguimiento del tramite.
-- Los tramites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
+- Se debe ingresar el valor **Referencia** para hacer seguimiento del trámite.
+- Los trámites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
 
 - ➜ **ENVÍA** a ROL-FINIQUITO una vez emitida la póliza e ingresado el número de póliza.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 4. ROL-DIGITACION, cuarto paso Digitación 
 Digita la póliza en los sistemas del INS, debe ingresar el **número de póliza**.
@@ -83,30 +83,30 @@ Digita la póliza en los sistemas del INS, debe ingresar el **número de póliza
 ROL-REVISION valida la información digitada y la compara con la información del sistema.
 
 - ➜ **ENVÍA** a ROL-FINIQUITO si la póliza ya fue digitada.
-- ↩ **DEVUELVE** a ROL-TRAMITES si detecta inconsistencias, con comentarios para que el área de tramites y solicite a SEDE haga las correcciones necesarias.
+- ↩ **DEVUELVE** a ROL-TRAMITES si detecta inconsistencias, con comentarios para que el área de trámites solicite a SEDE que haga las correcciones necesarias.
 
-## 5.1 ROL-TRAMITES, correccion de errores
+## 5.1 ROL-TRAMITES, corrección de errores
 
-- Se debe ingresar el valor **Referencia** para hacer seguimiento del tramite.
-- Los tramites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
+- Se debe ingresar el valor **Referencia** para hacer seguimiento del trámite.
+- Los trámites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
 
 - ➜ **ENVÍA** a ROL-REVISOR una vez emitida la póliza e ingresado el número de póliza.
-- ↩ **DEVUELVE** a ROL-REVISOR para consultar y el revisor puede insitir o devoelver a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
+- ↩ **DEVUELVE** a ROL-REVISOR para consultar y el revisor puede insistir o devolver a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
 
 ## 5.2 ROL-REVISION, corrección de errores
 
 ROL-REVISION valida la información.
 
 - ➜ **ENVÍA** a ROL-FINIQUITO si la póliza ya fue digitada.
-en caso de error
-- ↩ **DEVUELVE** a ROL-DIGITACION si es necesario vuelvan a emitir recibos.
+En caso de error:
+- ↩ **DEVUELVE** a ROL-DIGITACION si es necesario que vuelvan a emitir recibos.
 
 ## 6. ROL-FINIQUITO
 
 Lee la póliza vía webservice y la carga en SIP.
 
-- Envia notificacion al asegurado y al agente.
-- Cierra el tramite.
+- Envía notificación al asegurado y al agente.
+- Cierra el trámite.
 
 ## 7. Diagrama del flujo para usuarios (Puntos 2 al 6)
 
@@ -156,8 +156,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha y Hora | Date | Fecha de ingreso o firma de solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Emisión |
-| TIPO DE TRAMITE | `Poliza` | Poliza | Text | Número de póliza si corresponde |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Emisión |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de póliza si corresponde |
 
 ## 9.2 Datos del tomador
 
@@ -186,14 +186,14 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 |---|---|---|---|---|
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
 
-## 9.6 Datos de la poliza
+## 9.6 Datos de la póliza
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| DATOS DE LA POLIZA | `RT.FormaAseguramiento` | Forma de Aseguramiento | List | RT-Construcción, RT-Cocechas... |
-| DATOS DE LA POLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha desde |
-| DATOS DE LA POLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha hasta |
-| DATOS DE LA POLIZA | `RT.FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral, Mensual |
+| DATOS DE LA PÓLIZA | `RT.FormaAseguramiento` | Forma de Aseguramiento | List | RT-Construcción, RT-Cosechas... |
+| DATOS DE LA PÓLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha desde |
+| DATOS DE LA PÓLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha hasta |
+| DATOS DE LA PÓLIZA | `RT.FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral, Mensual |
 
 ## 10. Pasos operativos por rol
 
@@ -221,7 +221,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 |---|---|
 | Documentación incompleta | Agente |
 | Documentación completa | ROL-REVISION |
-| Depende del tramite | ROL-TRAMITES |
+| Depende del trámite | ROL-TRAMITES |
 
 ### 10.2 Revisión
 
@@ -258,7 +258,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 1. Tomar datos desde el sistema.
 2. Cargar datos en sistemas del INS, preferentemente copiar y pegar.
 3. Digitar la póliza.
-4. Registrar resultado, carga numero de poliza.
+4. Registrar resultado, carga número de póliza.
 5. Enviar a revisión final.
 
 #### Salidas posibles
@@ -297,7 +297,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 #### Tareas
 
-1. Enviar notificacion al asegurado y al agente.
+1. Enviar notificación al asegurado y al agente.
 2. Cerrar trámite.
 3. Dejar trazabilidad del cierre.
 
@@ -309,5 +309,5 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
-| 1.0 | 2026-08-07 | Equipo funcional | Primera versión estandarizada | Si |
-| 1.1 | 2026-08-11 | Equipo funcional | Corrección solicitada por Kenneth | Si |
+| 1.0 | 2026-08-07 | Equipo funcional | Primera versión estandarizada | Sí |
+| 1.1 | 2026-08-11 | Equipo funcional | Corrección solicitada por Kenneth | Sí |

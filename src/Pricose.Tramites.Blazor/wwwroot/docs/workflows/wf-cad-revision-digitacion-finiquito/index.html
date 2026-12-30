@@ -81,13 +81,13 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#4-transiciones">4. Transiciones</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#reglas-globales-del-workflow">*. Reglas globales del workflow</a>
+    <li class="toctree-l2"><a class="reference internal" href="#5-reglas-globales-del-workflow">5. Reglas globales del workflow</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#6-motivos-de-devolucion">6. Motivos de devolución</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#7-evntos-sugeridos-para-el-sistema">7. Ev*ntos sugeridos para el sistema</a>
+    <li class="toctree-l2"><a class="reference internal" href="#7-eventos-sugeridos-para-el-sistema">7. Eventos sugeridos para el sistema</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#8-traites-que-usan-este-workflow">8. Trá*ites que usan este workflow</a>
+    <li class="toctree-l2"><a class="reference internal" href="#8-tramites-que-usan-este-workflow">8. Trámites que usan este workflow</a>
     </li>
     </ul>
                   </li>
@@ -270,118 +270,174 @@
 <td>Trámite creado</td>
 <td>Trámites</td>
 <td>TR-ENVIAR-TRAMITES</td>
-<td>Requiere tratami*nto especial</td>
+<td>Requiere tratamiento especial</td>
 <td>Asignar área</td>
 </tr>
 <tr>
-<td>Re*isión</td>
+<td>Revisión</td>
 <td>Digitación</td>
-<td>TR-ENVIAR-DIG*TACION</td>
+<td>TR-ENVIAR-DIGITACION</td>
 <td>Revisión aprobada</td>
-<td>Asign*r digitador</td>
+<td>Asignar digitador</td>
 </tr>
 <tr>
 <td>Digitación</td>
-<td>Revis*ón final</td>
-<td>TR-ENVIAR-REVISION-FINA*</td>
+<td>Revisión final</td>
+<td>TR-ENVIAR-REVISION-FINAL</td>
 <td>Póliza digitada</td>
-<td>Asignar revis*r</td>
+<td>Asignar revisor</td>
 </tr>
 <tr>
 <td>Revisión final</td>
-<td>Digitación * TR-CORREGIR-DIGITACION</td>
-<td>Error de*digitación</td>
-<td>Registrar observación*</td>
-<td></td>
+<td>Digitación</td>
+<td>TR-CORREGIR-DIGITACION</td>
+<td>Error de digitación</td>
+<td>Registrar observación</td>
 </tr>
 <tr>
 <td>Revisión final</td>
 <td>Finiquito</td>
-<td>T*-ENVIAR-FINIQUITO</td>
-<td>Datos correcto*</td>
+<td>TR-ENVIAR-FINIQUITO</td>
+<td>Datos correctos</td>
 <td>Generar cierre</td>
 </tr>
 <tr>
 <td>Finiquito</td>
-<td>*inalizado</td>
+<td>Finalizado</td>
 <td>TR-FINALIZAR</td>
-<td>Finiqui*o generado</td>
+<td>Finiquito generado</td>
 <td>Cerrar trámite</td>
 </tr>
 </tbody>
 </table>
-<h2 id="reglas-globales-del-workflow">*. Reglas globales del workflow<a class="headerlink" href="#reglas-globales-del-workflow" title="Permanent link">&para;</a></h2>
-<p>| <em>ódigo | Regla | Resultado |
-|---|-</em>-|---|
-| WF-RULE-DOC-INCOMPLETA | <em>i falta documentación obligatoria,</em>no se puede avanzar | Devolver al <em>gente |
-| WF-RULE-DATOS-INCONSISTE</em>TES | Si existen datos inconsisten<em>es, requiere revisión manual | Man</em>ener en revisión |
-| WF-RULE-DIGIT<em>CION-INCORRECTA | Si revisión fina</em> detecta error, vuelve a digitació<em> | Devolver a digitación |
-| WF-RU</em>E-DATOS-CORRECTOS | Si póliza emit<em>da coincide con datos del sistema,</em>puede finalizar | Enviar a finiqui*o |</p>
-<h2 id="6-motivos-de-devolucion">6. Motivos de devolución<a class="headerlink" href="#6-motivos-de-devolucion" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Código | Motivo | Usado por |
-|--<em>|---|---|
-| DEV-DOC-FALTANTE | Fal</em>a documentación obligatoria | CAD * Revisión |
-| DEV-DOC-ILEGIBLE | D<em>cumento ilegible | CAD / Revisión *
-| DEV-DATO-INCONSISTENTE | Datos </em>nconsistentes entre documentos | C<em>D / Revisión |
-| DEV-COTIZACION-FA</em>TANTE | Falta cotización | Revisió<em> |
-| DEV-DIGITACION-ERROR | Error </em>n digitación | Revisión final |
-| *EV-REQUIERE-SEDE | Requiere envío * sede | CAD / Revisión |</li>
-</ul>
-<h2 id="7-evntos-sugeridos-para-el-sistema">7. Ev*ntos sugeridos para el sistema<a class="headerlink" href="#7-evntos-sugeridos-para-el-sistema" title="Permanent link">&para;</a></h2>
+<h2 id="5-reglas-globales-del-workflow">5. Reglas globales del workflow<a class="headerlink" href="#5-reglas-globales-del-workflow" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>*vento</th>
+<th>Código</th>
+<th>Regla</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WF-RULE-DOC-INCOMPLETA</td>
+<td>Si falta documentación obligatoria, no se puede avanzar</td>
+<td>Devolver al agente</td>
+</tr>
+<tr>
+<td>WF-RULE-DATOS-INCONSISTENTES</td>
+<td>Si existen datos inconsistentes, requiere revisión manual</td>
+<td>Mantener en revisión</td>
+</tr>
+<tr>
+<td>WF-RULE-DIGITACION-INCORRECTA</td>
+<td>Si la revisión final detecta un error, vuelve a digitación</td>
+<td>Devolver a digitación</td>
+</tr>
+<tr>
+<td>WF-RULE-DATOS-CORRECTOS</td>
+<td>Si la póliza emitida coincide con los datos del sistema, puede finalizar</td>
+<td>Enviar a finiquito</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-motivos-de-devolucion">6. Motivos de devolución<a class="headerlink" href="#6-motivos-de-devolucion" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Motivo</th>
+<th>Usado por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEV-DOC-FALTANTE</td>
+<td>Falta documentación obligatoria</td>
+<td>CAD / Revisión</td>
+</tr>
+<tr>
+<td>DEV-DOC-ILEGIBLE</td>
+<td>Documento ilegible</td>
+<td>CAD / Revisión</td>
+</tr>
+<tr>
+<td>DEV-DATO-INCONSISTENTE</td>
+<td>Datos inconsistentes entre documentos</td>
+<td>CAD / Revisión</td>
+</tr>
+<tr>
+<td>DEV-COTIZACION-FALTANTE</td>
+<td>Falta cotización</td>
+<td>Revisión</td>
+</tr>
+<tr>
+<td>DEV-DIGITACION-ERROR</td>
+<td>Error en digitación</td>
+<td>Revisión final</td>
+</tr>
+<tr>
+<td>DEV-REQUIERE-SEDE</td>
+<td>Requiere envío a sede</td>
+<td>CAD / Revisión</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-eventos-sugeridos-para-el-sistema">7. Eventos sugeridos para el sistema<a class="headerlink" href="#7-eventos-sugeridos-para-el-sistema" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Evento</th>
 <th>Cuándo ocurre</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>* SolicitudRecibida</td>
-<td>Cuando ingres* la solicitud</td>
+<td>SolicitudRecibida</td>
+<td>Cuando ingresa la solicitud</td>
 </tr>
 <tr>
-<td>DocumentacionVal*dada</td>
-<td>Cuando CAD confirma documen*ación completa</td>
+<td>DocumentacionValidada</td>
+<td>Cuando CAD confirma la documentación completa</td>
 </tr>
 <tr>
 <td>TramiteCreado</td>
-<td>*Cuando se crea el trámite</td>
+<td>Cuando se crea el trámite</td>
 </tr>
 <tr>
-<td>Tram*teDerivado</td>
-<td>Cuando cambia de rol *</td>
+<td>TramiteDerivado</td>
+<td>Cuando cambia de rol</td>
 </tr>
 <tr>
 <td>TramiteDevuelto</td>
-<td>Cuando vuelve*a un rol anterior o al agente</td>
+<td>Cuando vuelve a un rol anterior o al agente</td>
 </tr>
 <tr>
-<td>*otizacionCompletada</td>
-<td>Cuando revis*ón carga cotización</td>
+<td>CotizacionCompletada</td>
+<td>Cuando revisión carga la cotización</td>
 </tr>
 <tr>
-<td>PolizaDigi*ada</td>
-<td>Cuando digitación completa c*rga</td>
+<td>PolizaDigitada</td>
+<td>Cuando digitación completa la carga</td>
 </tr>
 <tr>
 <td>PolizaVerificada</td>
-<td>Cuando *evisión final aprueba</td>
+<td>Cuando la revisión final aprueba</td>
 </tr>
 <tr>
-<td>Finiquit*Generado</td>
-<td>Cuando se genera cierre*</td>
+<td>FiniquitoGenerado</td>
+<td>Cuando se genera el cierre</td>
 </tr>
 <tr>
 <td>TramiteFinalizado</td>
-<td>Cuando se *ierra definitivamente</td>
+<td>Cuando se cierra definitivamente</td>
 </tr>
 </tbody>
 </table>
-<h2 id="8-traites-que-usan-este-workflow">8. Trá*ites que usan este workflow<a class="headerlink" href="#8-traites-que-usan-este-workflow" title="Permanent link">&para;</a></h2>
+<h2 id="8-tramites-que-usan-este-workflow">8. Trámites que usan este workflow<a class="headerlink" href="#8-tramites-que-usan-este-workflow" title="Permanent link">&para;</a></h2>
 <ul>
-<li>../*ramites/emision-automovil.md</li>
+<li><a href="../../tramites/emision-voluntario-automoviles/">Emisión de Automóvil</a></li>
 </ul>
               
             </div>

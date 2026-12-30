@@ -68,7 +68,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#5-rol-revision-revision-final">5 ROL-REVISION, Revisión final</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#51-rol-tramites-correccion-de-errores">5.1 ROL-TRAMITES, correccion de errores</a>
+    <li class="toctree-l2"><a class="reference internal" href="#51-rol-tramites-correccion-de-errores">5.1 ROL-TRAMITES, corrección de errores</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#52-rol-revision-correccion-de-errores">5.2 ROL-REVISION, corrección de errores</a>
     </li>
@@ -88,7 +88,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#95-prima-y-observaciones">9.5 Prima y observaciones</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#96-datos-de-la-poliza">9.6 Datos de la poliza</a>
+    <li class="toctree-l2"><a class="reference internal" href="#96-datos-de-la-poliza">9.6 Datos de la póliza</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#10-pasos-operativos-por-rol">10. Pasos operativos por rol</a>
         <ul>
@@ -198,26 +198,26 @@
 <p>El trámite de <strong>Emisión de Riesgos de Trabajo</strong> permite la emisión por ROL-DIGITACION.</p>
 <p>El trámite ingresa como una <strong>solicitud</strong> al ROL-CAD <strong>CAD - Centro de Atención Digital</strong>. CAD valida la documentación recibida, extrae datos relevantes y crea el trámite en el sistema.</p>
 <h2 id="2-rol-cad-primer-paso">2. ROL-CAD primer paso<a class="headerlink" href="#2-rol-cad-primer-paso" title="Permanent link">&para;</a></h2>
-<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntados los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
-<p>Si los documentos minimos requeridos están presentes se hace una revisón de los datos extraídos con el <strong>asistente para crear tramites</strong> y se valida la consistencia de la información.</p>
+<p>El sistema muestra los documentos faltantes en caso de que no se hayan adjuntado los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
+<p>Si los documentos mínimos requeridos están presentes se hace una revisión de los datos extraídos con el <strong>asistente para crear trámites</strong> y se valida la consistencia de la información.</p>
 <ul>
-<li>Verifica si la póliza existe en el INS. Completa el campo <strong>"Cuenta con numero de poliza, si o no"</strong></li>
+<li>Verifica si la póliza existe en el INS. Completa el campo <strong>"Cuenta con número de póliza, sí o no"</strong></li>
 </ul>
 <p>ROL-CAD debe completar los datos faltantes.</p>
 <ul>
-<li>Campos Enviar a la sede = si ➜ <strong>ENVÍA</strong> a ROL-TRAMITES.</li>
-<li>Cuenta con numero de poliza</li>
+<li>Campos Enviar a la sede = sí ➜ <strong>ENVÍA</strong> a ROL-TRAMITES.</li>
+<li>Cuenta con número de póliza</li>
 <li>RT-Especial Formación técnica Dual (dos Corto Plazo y Permanente)</li>
 <li>
-<p>RT-Sector Publico</p>
+<p>RT-Sector Público</p>
 </li>
 <li>
-<p>Validacion</p>
+<p>Validación</p>
 </li>
-<li>Rt-Construcción y RT-Cocechas: Deben tener RT.FormaDePago = corto plazo</li>
-<li>RT-Adolescente, RT-Agricola, RT-Hogar, RT-Ocacional, RT-Sector Publico: Deben tener RT.FormaDePago ≠ corto plazo</li>
+<li>Rt-Construcción y RT-Cosechas: Deben tener RT.FormaDePago = corto plazo</li>
+<li>RT-Adolescente, RT-Agrícola, RT-Hogar, RT-Ocasional, RT-Sector Público: Deben tener RT.FormaDePago ≠ corto plazo</li>
 </ul>
-<p>Si no pasa las validaciones el tramite se ↩ <strong>DEVUELVE</strong> y queda en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</p>
+<p>Si no pasa las validaciones el trámite se ↩ <strong>DEVUELVE</strong> y queda en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</p>
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-REVISION.</li>
 </ul>
@@ -226,20 +226,20 @@
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-DIGITACION para que se digite la póliza en los sistemas del INS.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="3b-sede-rol-tramites">3.b Sede ROL-TRAMITES<a class="headerlink" href="#3b-sede-rol-tramites" title="Permanent link">&para;</a></h2>
-<p>ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
+<p>ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
 <ul>
-<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del tramite.</li>
+<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del trámite.</li>
 <li>
-<p>Los tramites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
+<p>Los trámites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
 </li>
 <li>
 <p>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO una vez emitida la póliza e ingresado el número de póliza.</p>
 </li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="4-rol-digitacion-cuarto-paso-digitacion">4. ROL-DIGITACION, cuarto paso Digitación<a class="headerlink" href="#4-rol-digitacion-cuarto-paso-digitacion" title="Permanent link">&para;</a></h2>
 <p>Digita la póliza en los sistemas del INS, debe ingresar el <strong>número de póliza</strong>.</p>
@@ -251,31 +251,31 @@
 <p>ROL-REVISION valida la información digitada y la compara con la información del sistema.</p>
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la póliza ya fue digitada.</li>
-<li>↩ <strong>DEVUELVE</strong> a ROL-TRAMITES si detecta inconsistencias, con comentarios para que el área de tramites y solicite a SEDE haga las correcciones necesarias.</li>
+<li>↩ <strong>DEVUELVE</strong> a ROL-TRAMITES si detecta inconsistencias, con comentarios para que el área de trámites solicite a SEDE que haga las correcciones necesarias.</li>
 </ul>
-<h2 id="51-rol-tramites-correccion-de-errores">5.1 ROL-TRAMITES, correccion de errores<a class="headerlink" href="#51-rol-tramites-correccion-de-errores" title="Permanent link">&para;</a></h2>
+<h2 id="51-rol-tramites-correccion-de-errores">5.1 ROL-TRAMITES, corrección de errores<a class="headerlink" href="#51-rol-tramites-correccion-de-errores" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del tramite.</li>
+<li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del trámite.</li>
 <li>
-<p>Los tramites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
+<p>Los trámites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</p>
 </li>
 <li>
 <p>➜ <strong>ENVÍA</strong> a ROL-REVISOR una vez emitida la póliza e ingresado el número de póliza.</p>
 </li>
-<li>↩ <strong>DEVUELVE</strong> a ROL-REVISOR para consultar y el revisor puede insitir o devoelver a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
+<li>↩ <strong>DEVUELVE</strong> a ROL-REVISOR para consultar y el revisor puede insistir o devolver a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.</li>
 </ul>
 <h2 id="52-rol-revision-correccion-de-errores">5.2 ROL-REVISION, corrección de errores<a class="headerlink" href="#52-rol-revision-correccion-de-errores" title="Permanent link">&para;</a></h2>
 <p>ROL-REVISION valida la información.</p>
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la póliza ya fue digitada.
-en caso de error</li>
-<li>↩ <strong>DEVUELVE</strong> a ROL-DIGITACION si es necesario vuelvan a emitir recibos.</li>
+En caso de error:</li>
+<li>↩ <strong>DEVUELVE</strong> a ROL-DIGITACION si es necesario que vuelvan a emitir recibos.</li>
 </ul>
 <h2 id="6-rol-finiquito">6. ROL-FINIQUITO<a class="headerlink" href="#6-rol-finiquito" title="Permanent link">&para;</a></h2>
 <p>Lee la póliza vía webservice y la carga en SIP.</p>
 <ul>
-<li>Envia notificacion al asegurado y al agente.</li>
-<li>Cierra el tramite.</li>
+<li>Envía notificación al asegurado y al agente.</li>
+<li>Cierra el trámite.</li>
 </ul>
 <h2 id="7-diagrama-del-flujo-para-usuarios-puntos-2-al-6">7. Diagrama del flujo para usuarios (Puntos 2 al 6)<a class="headerlink" href="#7-diagrama-del-flujo-para-usuarios-puntos-2-al-6" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart TD
@@ -393,16 +393,16 @@ en caso de error</li>
 <td>Fecha de ingreso o firma de solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder a Emisión</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
-<td>Poliza</td>
+<td>Póliza</td>
 <td>Text</td>
 <td>Número de póliza si corresponde</td>
 </tr>
@@ -548,7 +548,7 @@ en caso de error</li>
 </tr>
 </tbody>
 </table>
-<h2 id="96-datos-de-la-poliza">9.6 Datos de la poliza<a class="headerlink" href="#96-datos-de-la-poliza" title="Permanent link">&para;</a></h2>
+<h2 id="96-datos-de-la-poliza">9.6 Datos de la póliza<a class="headerlink" href="#96-datos-de-la-poliza" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -561,28 +561,28 @@ en caso de error</li>
 </thead>
 <tbody>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>RT.FormaAseguramiento</code></td>
 <td>Forma de Aseguramiento</td>
 <td>List</td>
-<td>RT-Construcción, RT-Cocechas...</td>
+<td>RT-Construcción, RT-Cosechas...</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Desde</code></td>
 <td>Vigencia Desde</td>
 <td>Date</td>
 <td>Fecha desde</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Hasta</code></td>
 <td>Vigencia Hasta</td>
 <td>Date</td>
 <td>Fecha hasta</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>RT.FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
@@ -626,7 +626,7 @@ en caso de error</li>
 <td>ROL-REVISION</td>
 </tr>
 <tr>
-<td>Depende del tramite</td>
+<td>Depende del trámite</td>
 <td>ROL-TRAMITES</td>
 </tr>
 </tbody>
@@ -679,7 +679,7 @@ en caso de error</li>
 <li>Tomar datos desde el sistema.</li>
 <li>Cargar datos en sistemas del INS, preferentemente copiar y pegar.</li>
 <li>Digitar la póliza.</li>
-<li>Registrar resultado, carga numero de poliza.</li>
+<li>Registrar resultado, carga número de póliza.</li>
 <li>Enviar a revisión final.</li>
 </ol>
 <h4 id="salidas-posibles_2">Salidas posibles<a class="headerlink" href="#salidas-posibles_2" title="Permanent link">&para;</a></h4>
@@ -740,7 +740,7 @@ en caso de error</li>
 </ul>
 <h4 id="tareas_4">Tareas<a class="headerlink" href="#tareas_4" title="Permanent link">&para;</a></h4>
 <ol>
-<li>Enviar notificacion al asegurado y al agente.</li>
+<li>Enviar notificación al asegurado y al agente.</li>
 <li>Cerrar trámite.</li>
 <li>Dejar trazabilidad del cierre.</li>
 </ol>
@@ -779,14 +779,14 @@ en caso de error</li>
 <td>2026-08-07</td>
 <td>Equipo funcional</td>
 <td>Primera versión estandarizada</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>2026-08-11</td>
 <td>Equipo funcional</td>
 <td>Corrección solicitada por Kenneth</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 </tbody>
 </table>

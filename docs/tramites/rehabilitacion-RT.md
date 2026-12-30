@@ -105,8 +105,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha y Hora | Date | Fecha de ingreso o firma de la solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Rehabilitación |
-| TIPO DE TRAMITE | `Poliza` | Póliza | Text | Número de la póliza que se rehabilitará |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Rehabilitación |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de la póliza que se rehabilitará |
 
 ### 7.2 Datos del tomador
 
@@ -130,10 +130,10 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | DATOS INTERMEDIARIO | `RT.CodigoActividad` | Código de actividad | Text | Código de actividad del riesgo de trabajo |
-| DATOS DE LA POLIZA | `RT.FormaAseguramiento` | Forma de Aseguramiento | List | Forma de aseguramiento de RT |
-| DATOS DE LA POLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
-| DATOS DE LA POLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
-| DATOS DE LA POLIZA | `RT.FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
+| DATOS DE LA PÓLIZA | `RT.FormaAseguramiento` | Forma de Aseguramiento | List | Forma de aseguramiento de RT |
+| DATOS DE LA PÓLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
+| DATOS DE LA PÓLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
+| DATOS DE LA PÓLIZA | `RT.FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
 
 ## 8. Pasos operativos por rol
@@ -214,4 +214,4 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
-| 1.0 | 2026-08-08 | Equipo funcional | Primera versión del documento | Si |
+| 1.0 | 2026-08-08 | Equipo funcional | Primera versión del documento | Sí |

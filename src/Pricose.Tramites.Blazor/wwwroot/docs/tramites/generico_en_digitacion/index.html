@@ -187,15 +187,15 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="tramite-generico-en-digitacion">Tramite generico en Digitación<a class="headerlink" href="#tramite-generico-en-digitacion" title="Permanent link">&para;</a></h1>
+                <h1 id="tramite-generico-en-digitacion">Trámite genérico en Digitación<a class="headerlink" href="#tramite-generico-en-digitacion" title="Permanent link">&para;</a></h1>
 <h2 id="1-resumen">1. Resumen<a class="headerlink" href="#1-resumen" title="Permanent link">&para;</a></h2>
 <p>El trámite de <strong>Trámite genérico en Digitación</strong> permite gestionar una solicitud genérica por digitación.</p>
-<p>El trámite ingresa al <strong>ROL-CAD</strong>. Cad valida la documentación, extrae los datos relevantes y crea el trámite en el sistema. Después de Cad, el único flujo posible es ROL-REVISION.</p>
+<p>El trámite ingresa al <strong>ROL-CAD</strong>. CAD valida la documentación, extrae los datos relevantes y crea el trámite en el sistema. Después de CAD, el único flujo posible es ROL-REVISION.</p>
 <h2 id="2-rol-cad-primer-paso">2. ROL-CAD, primer paso<a class="headerlink" href="#2-rol-cad-primer-paso" title="Permanent link">&para;</a></h2>
 <p>El sistema muestra los documentos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
 <p>El requisito documental es a criterio del usuario.</p>
 <ul>
-<li>La solicitud genérica, se utiliza en reemplazo de cualquier documento requerido para el trámite. El sistema necesita al menos un documentos que sustente los datos.</li>
+<li>La solicitud genérica se utiliza en reemplazo de cualquier documento requerido para el trámite. El sistema necesita al menos un documento que sustente los datos.</li>
 </ul>
 <p>Cuando la documentación mínima está presente, CAD revisa los datos extraídos con el <strong>asistente para crear trámites</strong> y valida la consistencia de la información.</p>
 <h2 id="3a-revision-rol-revision">3.a Revisión ROL-REVISION<a class="headerlink" href="#3a-revision-rol-revision" title="Permanent link">&para;</a></h2>
@@ -204,10 +204,10 @@
 <li>➜ <strong>ENVÍA</strong> a ROL-DIGITACION para que se digite la póliza en los sistemas del INS o para realizar correcciones.</li>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la póliza ya fue digitada.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el Agente haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="4-digitacion-rol-digitacion">4. Digitación ROL-DIGITACION<a class="headerlink" href="#4-digitacion-rol-digitacion" title="Permanent link">&para;</a></h2>
-<p>Digita la póliza en los sistemas del INS, puede ingrear el <strong>número de poliza</strong>.</p>
+<p>Digita la póliza en los sistemas del INS, puede ingresar el <strong>número de póliza</strong>.</p>
 <ul>
 <li>➜ <strong>ENVÍA</strong> a ROL-REVISION para validación final.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-REVISION si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</li>
@@ -256,7 +256,7 @@
 <tr>
 <td style="text-align: right;">1</td>
 <td>A</td>
-<td>Solicitud generica</td>
+<td>Solicitud genérica</td>
 <td>DOC-SOLICITUD-GENERICA</td>
 <td>no</td>
 <td>ROL-CAD</td>
@@ -286,14 +286,14 @@
 <td>Fecha de ingreso o firma de la solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder a Rehabilitación</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
 <td>Póliza</td>
 <td>Text</td>
@@ -510,28 +510,28 @@
 </thead>
 <tbody>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Desde</code></td>
 <td>Vigencia Desde</td>
 <td>Date</td>
 <td>Fecha inicial de vigencia</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Hasta</code></td>
 <td>Vigencia Hasta</td>
 <td>Date</td>
 <td>Fecha final de vigencia</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
 <td>Corto Plazo, Anual, Semestral, Trimestral o Mensual</td>
 </tr>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>ConductoDeCobro</code></td>
 <td>Conducto de cobro</td>
 <td>List</td>
@@ -636,7 +636,7 @@
 <li>Tomar datos desde el sistema.</li>
 <li>Cargar datos en sistemas del INS, preferentemente copiar y pegar.</li>
 <li>Digitar la póliza.</li>
-<li>Registrar resultado, carga numero de poliza.</li>
+<li>Registrar resultado, carga número de póliza.</li>
 <li>Enviar a revisión final.</li>
 </ol>
 <h4 id="salidas-posibles_2">Salidas posibles<a class="headerlink" href="#salidas-posibles_2" title="Permanent link">&para;</a></h4>
@@ -696,7 +696,7 @@
 </ul>
 <h4 id="tareas_4">Tareas<a class="headerlink" href="#tareas_4" title="Permanent link">&para;</a></h4>
 <ol>
-<li>Enviar notificacion al asegurado y al agente.</li>
+<li>Enviar notificación al asegurado y al agente.</li>
 <li>Cerrar trámite.</li>
 <li>Dejar trazabilidad del cierre.</li>
 </ol>

@@ -1,6 +1,6 @@
 ---
 id: TRAM-GENERICO-SEDE
-titulo: Tramite generico en Sede
+titulo: Trámite genérico en Sede
 version: 1.0
 estado: borrador
 workflow: WF-CAD-REV-DIG-FIN
@@ -16,7 +16,7 @@ sistemas_relacionados:
 ultima_revision: 2026-09-21
 ---
 
-# Tramite generico en Sede
+# Trámite genérico en Sede
 
 ## 1. Resumen
 
@@ -30,7 +30,7 @@ El sistema muestra los documentos faltantes. CAD puede solicitar que se complete
 
 El requisito documental es a criterio del usuario.
 
-- La solicitud genérica, se utiliza en reemplazo de cualquier documento requerido para el trámite.
+- La solicitud genérica se utiliza en reemplazo de cualquier documento requerido para el trámite.
 
 Cuando la documentación mínima está presente, CAD revisa los datos extraídos con el **asistente para crear trámites** y valida la consistencia de la información.
 
@@ -47,7 +47,7 @@ ROL-TRAMITES realiza el trámite.
 
 ROL-FINIQUITO lee la póliza mediante el servicio web.
 
-- Si la póliza no existe en SIP la agrega, sino solicita actualizacion
+- Si la póliza no existe en SIP, la agrega; de lo contrario, solicita su actualización.
 - Envía la notificación al asegurado y al agente.
 - Cierra el trámite.
 
@@ -57,7 +57,7 @@ ROL-FINIQUITO lee la póliza mediante el servicio web.
 flowchart TD
   INICIO(["Inicio"]) --> CAD["1. ROL-CAD"]
 
-  %% 1. ROL-CAD (Cad): Hold / Send::Sede
+  %% 1. ROL-CAD (CAD): Hold / Send::Sede
   CAD -->|"Documentación incompleta: Mantener (Hold)"| AGENTE["Agente completa documentos"]
   AGENTE --> CAD
   CAD -->|"Documentación y datos válidos: ENVÍA a Sede"| TRAMITES["2. ROL-TRAMITES<br/>(recibe: Referencia vacía a completar)"]
@@ -81,7 +81,7 @@ flowchart TD
 
 | Orden | Opción | Documento | Código | Obligatorio | Responsable de validación | Observaciones |
 |---:|---|---|---|---|---|---|
-| 1 | A | Solicitud generica | DOC-SOLICITUD-GENERICA | no | ROL-CAD | Documento mínimo requerido |
+| 1 | A | Solicitud genérica | DOC-SOLICITUD-GENERICA | no | ROL-CAD | Documento mínimo requerido |
 
 
 ## 7. Datos del trámite
@@ -93,8 +93,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha y Hora | Date | Fecha de ingreso o firma de la solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder al tipo de trámite solicitado |
-| TIPO DE TRAMITE | `Poliza` | Póliza | Text | Número de póliza relacionada con la solicitud |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder al tipo de trámite solicitado |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de póliza relacionada con la solicitud |
 
 ### 7.2 Datos del tomador
 
@@ -134,10 +134,10 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| DATOS DE LA POLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
-| DATOS DE LA POLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
-| DATOS DE LA POLIZA | `FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
-| ELECCION DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
+| DATOS DE LA PÓLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
+| DATOS DE LA PÓLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
+| DATOS DE LA PÓLIZA | `FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
+| ELECCIÓN DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
 
 ## 8 Pasos operativos por rol
@@ -216,5 +216,5 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
-| 1.0 | 2026-09-21 | Equipo funcional | Primera versión del documento | Si |
-| 1.1 | 2026-09-22 | Equipo funcional | Corrección de duplicado en historial de cambios | Si |
+| 1.0 | 2026-09-21 | Equipo funcional | Primera versión del documento | Sí |
+| 1.1 | 2026-09-22 | Equipo funcional | Corrección de duplicado en historial de cambios | Sí |

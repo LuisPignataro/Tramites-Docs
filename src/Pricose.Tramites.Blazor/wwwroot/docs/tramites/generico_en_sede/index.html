@@ -169,7 +169,7 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="tramite-generico-en-sede">Tramite generico en Sede<a class="headerlink" href="#tramite-generico-en-sede" title="Permanent link">&para;</a></h1>
+                <h1 id="tramite-generico-en-sede">Trámite genérico en Sede<a class="headerlink" href="#tramite-generico-en-sede" title="Permanent link">&para;</a></h1>
 <h2 id="1-resumen">1. Resumen<a class="headerlink" href="#1-resumen" title="Permanent link">&para;</a></h2>
 <p>El trámite de <strong>Trámite genérico en Sede</strong> permite gestionar una solicitud genérica en la sede.</p>
 <p>El trámite ingresa al ROL-CAD <strong>CAD - Centro de Atención Digital</strong>. CAD valida la documentación, extrae los datos relevantes y crea el trámite en el sistema. Después de CAD, el único flujo posible es ROL-TRAMITES, seguido de ROL-FINIQUITO y el cierre del trámite.</p>
@@ -177,7 +177,7 @@
 <p>El sistema muestra los documentos faltantes. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.</p>
 <p>El requisito documental es a criterio del usuario.</p>
 <ul>
-<li>La solicitud genérica, se utiliza en reemplazo de cualquier documento requerido para el trámite.</li>
+<li>La solicitud genérica se utiliza en reemplazo de cualquier documento requerido para el trámite.</li>
 </ul>
 <p>Cuando la documentación mínima está presente, CAD revisa los datos extraídos con el <strong>asistente para crear trámites</strong> y valida la consistencia de la información.</p>
 <h2 id="3-rol-tramites-segundo-paso">3. ROL-TRAMITES, segundo paso<a class="headerlink" href="#3-rol-tramites-segundo-paso" title="Permanent link">&para;</a></h2>
@@ -191,7 +191,7 @@
 <h2 id="4-rol-finiquito-tercer-paso">4. ROL-FINIQUITO, tercer paso<a class="headerlink" href="#4-rol-finiquito-tercer-paso" title="Permanent link">&para;</a></h2>
 <p>ROL-FINIQUITO lee la póliza mediante el servicio web.</p>
 <ul>
-<li>Si la póliza no existe en SIP la agrega, sino solicita actualizacion</li>
+<li>Si la póliza no existe en SIP, la agrega; de lo contrario, solicita su actualización.</li>
 <li>Envía la notificación al asegurado y al agente.</li>
 <li>Cierra el trámite.</li>
 </ul>
@@ -199,7 +199,7 @@
 <pre class="mermaid"><code>flowchart TD
   INICIO(["Inicio"]) --&gt; CAD["1. ROL-CAD"]
 
-  %% 1. ROL-CAD (Cad): Hold / Send::Sede
+  %% 1. ROL-CAD (CAD): Hold / Send::Sede
   CAD --&gt;|"Documentación incompleta: Mantener (Hold)"| AGENTE["Agente completa documentos"]
   AGENTE --&gt; CAD
   CAD --&gt;|"Documentación y datos válidos: ENVÍA a Sede"| TRAMITES["2. ROL-TRAMITES&lt;br/&gt;(recibe: Referencia vacía a completar)"]
@@ -233,7 +233,7 @@
 <tr>
 <td style="text-align: right;">1</td>
 <td>A</td>
-<td>Solicitud generica</td>
+<td>Solicitud genérica</td>
 <td>DOC-SOLICITUD-GENERICA</td>
 <td>no</td>
 <td>ROL-CAD</td>
@@ -263,14 +263,14 @@
 <td>Fecha de ingreso o firma de la solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder al tipo de trámite solicitado</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
 <td>Póliza</td>
 <td>Text</td>
@@ -487,28 +487,28 @@
 </thead>
 <tbody>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Desde</code></td>
 <td>Vigencia Desde</td>
 <td>Date</td>
 <td>Fecha inicial de vigencia</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>Vigencia.Hasta</code></td>
 <td>Vigencia Hasta</td>
 <td>Date</td>
 <td>Fecha final de vigencia</td>
 </tr>
 <tr>
-<td>DATOS DE LA POLIZA</td>
+<td>DATOS DE LA PÓLIZA</td>
 <td><code>FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
 <td>Corto Plazo, Anual, Semestral, Trimestral o Mensual</td>
 </tr>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>ConductoDeCobro</code></td>
 <td>Conducto de cobro</td>
 <td>List</td>
@@ -655,14 +655,14 @@
 <td>2026-09-21</td>
 <td>Equipo funcional</td>
 <td>Primera versión del documento</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.1</td>
 <td>2026-09-22</td>
 <td>Equipo funcional</td>
 <td>Corrección de duplicado en historial de cambios</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 </tbody>
 </table>

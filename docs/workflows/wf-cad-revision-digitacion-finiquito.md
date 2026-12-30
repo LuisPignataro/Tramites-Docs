@@ -75,48 +75,48 @@ stateDiagram-v2
 | Validación CAD | Devuelto al agente | TR-DEVOLVER-AGENTE | Documentación incompleta | Registrar motivo |
 | Validación CAD | Trámite creado | TR-CREAR-TRAMITE | Documentación válida | Crear trámite |
 | Trámite creado | Revisión | TR-ENVIAR-REVISION | Requiere revisión | Asignar revisor |
-| Trámite creado | Trámites | TR-ENVIAR-TRAMITES | Requiere tratami*nto especial | Asignar área |
-| Re*isión | Digitación | TR-ENVIAR-DIG*TACION | Revisión aprobada | Asign*r digitador |
-| Digitación | Revis*ón final | TR-ENVIAR-REVISION-FINA* | Póliza digitada | Asignar revis*r |
-| Revisión final | Digitación * TR-CORREGIR-DIGITACION | Error de*digitación | Registrar observación*|
-| Revisión final | Finiquito | T*-ENVIAR-FINIQUITO | Datos correcto* | Generar cierre |
-| Finiquito | *inalizado | TR-FINALIZAR | Finiqui*o generado | Cerrar trámite |
+| Trámite creado | Trámites | TR-ENVIAR-TRAMITES | Requiere tratamiento especial | Asignar área |
+| Revisión | Digitación | TR-ENVIAR-DIGITACION | Revisión aprobada | Asignar digitador |
+| Digitación | Revisión final | TR-ENVIAR-REVISION-FINAL | Póliza digitada | Asignar revisor |
+| Revisión final | Digitación | TR-CORREGIR-DIGITACION | Error de digitación | Registrar observación |
+| Revisión final | Finiquito | TR-ENVIAR-FINIQUITO | Datos correctos | Generar cierre |
+| Finiquito | Finalizado | TR-FINALIZAR | Finiquito generado | Cerrar trámite |
 
-## *. Reglas globales del workflow
+## 5. Reglas globales del workflow
 
-| *ódigo | Regla | Resultado |
-|---|-*-|---|
-| WF-RULE-DOC-INCOMPLETA | *i falta documentación obligatoria,*no se puede avanzar | Devolver al *gente |
-| WF-RULE-DATOS-INCONSISTE*TES | Si existen datos inconsisten*es, requiere revisión manual | Man*ener en revisión |
-| WF-RULE-DIGIT*CION-INCORRECTA | Si revisión fina* detecta error, vuelve a digitació* | Devolver a digitación |
-| WF-RU*E-DATOS-CORRECTOS | Si póliza emit*da coincide con datos del sistema,*puede finalizar | Enviar a finiqui*o |
+| Código | Regla | Resultado |
+|---|---|---|
+| WF-RULE-DOC-INCOMPLETA | Si falta documentación obligatoria, no se puede avanzar | Devolver al agente |
+| WF-RULE-DATOS-INCONSISTENTES | Si existen datos inconsistentes, requiere revisión manual | Mantener en revisión |
+| WF-RULE-DIGITACION-INCORRECTA | Si la revisión final detecta un error, vuelve a digitación | Devolver a digitación |
+| WF-RULE-DATOS-CORRECTOS | Si la póliza emitida coincide con los datos del sistema, puede finalizar | Enviar a finiquito |
 
 ## 6. Motivos de devolución
 
-* Código | Motivo | Usado por |
-|--*|---|---|
-| DEV-DOC-FALTANTE | Fal*a documentación obligatoria | CAD * Revisión |
-| DEV-DOC-ILEGIBLE | D*cumento ilegible | CAD / Revisión *
-| DEV-DATO-INCONSISTENTE | Datos *nconsistentes entre documentos | C*D / Revisión |
-| DEV-COTIZACION-FA*TANTE | Falta cotización | Revisió* |
-| DEV-DIGITACION-ERROR | Error *n digitación | Revisión final |
-| *EV-REQUIERE-SEDE | Requiere envío * sede | CAD / Revisión |
+| Código | Motivo | Usado por |
+|---|---|---|
+| DEV-DOC-FALTANTE | Falta documentación obligatoria | CAD / Revisión |
+| DEV-DOC-ILEGIBLE | Documento ilegible | CAD / Revisión |
+| DEV-DATO-INCONSISTENTE | Datos inconsistentes entre documentos | CAD / Revisión |
+| DEV-COTIZACION-FALTANTE | Falta cotización | Revisión |
+| DEV-DIGITACION-ERROR | Error en digitación | Revisión final |
+| DEV-REQUIERE-SEDE | Requiere envío a sede | CAD / Revisión |
 
-## 7. Ev*ntos sugeridos para el sistema
+## 7. Eventos sugeridos para el sistema
 
-| *vento | Cuándo ocurre |
+| Evento | Cuándo ocurre |
 |---|---|
-* SolicitudRecibida | Cuando ingres* la solicitud |
-| DocumentacionVal*dada | Cuando CAD confirma documen*ación completa |
-| TramiteCreado |*Cuando se crea el trámite |
-| Tram*teDerivado | Cuando cambia de rol *
-| TramiteDevuelto | Cuando vuelve*a un rol anterior o al agente |
-| *otizacionCompletada | Cuando revis*ón carga cotización |
-| PolizaDigi*ada | Cuando digitación completa c*rga |
-| PolizaVerificada | Cuando *evisión final aprueba |
-| Finiquit*Generado | Cuando se genera cierre*|
-| TramiteFinalizado | Cuando se *ierra definitivamente |
+| SolicitudRecibida | Cuando ingresa la solicitud |
+| DocumentacionValidada | Cuando CAD confirma la documentación completa |
+| TramiteCreado | Cuando se crea el trámite |
+| TramiteDerivado | Cuando cambia de rol |
+| TramiteDevuelto | Cuando vuelve a un rol anterior o al agente |
+| CotizacionCompletada | Cuando revisión carga la cotización |
+| PolizaDigitada | Cuando digitación completa la carga |
+| PolizaVerificada | Cuando la revisión final aprueba |
+| FiniquitoGenerado | Cuando se genera el cierre |
+| TramiteFinalizado | Cuando se cierra definitivamente |
 
-## 8. Trá*ites que usan este workflow
+## 8. Trámites que usan este workflow
 
-- ../*ramites/emision-automovil.md
+- [Emisión de Automóvil](../tramites/emision-voluntario-automoviles.md)

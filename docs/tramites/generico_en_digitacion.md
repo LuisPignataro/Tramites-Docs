@@ -1,6 +1,6 @@
 ---
 id: TRAM-GENERICO-DIGITACION
-titulo: Tramite generico en Digitación
+titulo: Trámite genérico en Digitación
 version: 1.0
 estado: borrador
 workflow: WF-CAD-REV-DIG-FIN
@@ -16,13 +16,13 @@ sistemas_relacionados:
 ultima_revision: 2026-09-21
 ---
 
-# Tramite generico en Digitación
+# Trámite genérico en Digitación
 
 ## 1. Resumen
 
 El trámite de **Trámite genérico en Digitación** permite gestionar una solicitud genérica por digitación.
 
-El trámite ingresa al **ROL-CAD**. Cad valida la documentación, extrae los datos relevantes y crea el trámite en el sistema. Después de Cad, el único flujo posible es ROL-REVISION.
+El trámite ingresa al **ROL-CAD**. CAD valida la documentación, extrae los datos relevantes y crea el trámite en el sistema. Después de CAD, el único flujo posible es ROL-REVISION.
 
 ## 2. ROL-CAD, primer paso
 
@@ -30,7 +30,7 @@ El sistema muestra los documentos. CAD puede solicitar que se complete la docume
 
 El requisito documental es a criterio del usuario.
 
-- La solicitud genérica, se utiliza en reemplazo de cualquier documento requerido para el trámite. El sistema necesita al menos un documentos que sustente los datos.
+- La solicitud genérica se utiliza en reemplazo de cualquier documento requerido para el trámite. El sistema necesita al menos un documento que sustente los datos.
 
 Cuando la documentación mínima está presente, CAD revisa los datos extraídos con el **asistente para crear trámites** y valida la consistencia de la información.
 
@@ -40,10 +40,10 @@ ROL-REVISION valida la información técnica.
 - ➜ **ENVÍA** a ROL-DIGITACION para que se digite la póliza en los sistemas del INS o para realizar correcciones.
 - ➜ **ENVÍA** a ROL-FINIQUITO si la póliza ya fue digitada.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el Agente haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 4. Digitación ROL-DIGITACION
-Digita la póliza en los sistemas del INS, puede ingrear el **número de poliza**.
+Digita la póliza en los sistemas del INS, puede ingresar el **número de póliza**.
 
 - ➜ **ENVÍA** a ROL-REVISION para validación final.
 - ↩ **DEVUELVE** a ROL-REVISION si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.
@@ -85,7 +85,7 @@ flowchart TD
 
 | Orden | Opción | Documento | Código | Obligatorio | Responsable de validación | Observaciones |
 |---:|---|---|---|---|---|---|
-| 1 | A | Solicitud generica | DOC-SOLICITUD-GENERICA | no | ROL-CAD | Documento mínimo requerido |
+| 1 | A | Solicitud genérica | DOC-SOLICITUD-GENERICA | no | ROL-CAD | Documento mínimo requerido |
 
 
 ## 7. Datos del trámite
@@ -97,8 +97,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha y Hora | Date | Fecha de ingreso o firma de la solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Rehabilitación |
-| TIPO DE TRAMITE | `Poliza` | Póliza | Text | Número de la póliza que se rehabilitará |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Rehabilitación |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de la póliza que se rehabilitará |
 
 ### 7.2 Datos del tomador
 
@@ -138,10 +138,10 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| DATOS DE LA POLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
-| DATOS DE LA POLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
-| DATOS DE LA POLIZA | `FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
-| ELECCION DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
+| DATOS DE LA PÓLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha inicial de vigencia |
+| DATOS DE LA PÓLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha final de vigencia |
+| DATOS DE LA PÓLIZA | `FormaDePago` | Forma de pago | List | Corto Plazo, Anual, Semestral, Trimestral o Mensual |
+| ELECCIÓN DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
 
 ## 8. Pasos operativos por rol
@@ -208,7 +208,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 1. Tomar datos desde el sistema.
 2. Cargar datos en sistemas del INS, preferentemente copiar y pegar.
 3. Digitar la póliza.
-4. Registrar resultado, carga numero de poliza.
+4. Registrar resultado, carga número de póliza.
 5. Enviar a revisión final.
 
 #### Salidas posibles
@@ -246,7 +246,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 #### Tareas
 
-1. Enviar notificacion al asegurado y al agente.
+1. Enviar notificación al asegurado y al agente.
 2. Cerrar trámite.
 3. Dejar trazabilidad del cierre.
 ## 10. Historial de cambios

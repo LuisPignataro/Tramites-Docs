@@ -63,10 +63,10 @@ ROL-REVISION valida los cambios solicitados, la información técnica y completa
 - ➜ **ENVÍA** a ROL-DIGITACION para que se registre la variación en los sistemas del INS o para realizar correcciones.
 - ➜ **ENVÍA** a ROL-FINIQUITO si la variación ya fue registrada.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 3.b Sede ROL-TRAMITES
-ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
+ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
 
 - Se debe ingresar el valor **Referencia** para hacer seguimiento del trámite.
 - Los trámites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
@@ -133,7 +133,7 @@ flowchart TD
 | 7 | KYC | DOC-KYC | Sí | ROL-CAD | Validar existencia |
 | 8 | Guía de inspección | DOC-GUIA-INSPECCION | Sí | ROL-CAD / ROL-REVISION | Debe coincidir con la placa |
 | 9 | Boleta de cargo automático o PDM | DOC-CARGO-AUTOMATICO-PDM | Condicional | ROL-CAD | Aplica según forma de pago |
-| 10 | Cotización | DOC-COTIZACION-AUT | Condicional | ROL-CAD / ROL-REVISION | Si no viene, puede cargarla revisión |
+| 10 | Cotización | DOC-COTIZACION-AUT | Condicional | ROL-CAD / ROL-REVISION | Si no viene, la revisión puede cargarla |
 | 11 | Fotos | DOC-FOTOS | Condicional | ROL-CAD | Según solicitud o comprobante |
 | 12 | Revisión técnica | DOC-REVISION-TECNICA | Condicional | ROL-CAD | Puede venir física o indicada en guía |
 | 13 | Deber de información - parte 1 | DOC-DEBER-INFORMACION-P1 | Sí | ROL-CAD | Validar existencia |
@@ -150,9 +150,9 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha | Date | Fecha de ingreso o firma de solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Variación |
-| TIPO DE TRAMITE | `PolizaMadre` | Póliza Colectiva | Text | Aplica si pertenece a póliza colectiva |
-| TIPO DE TRAMITE | `Poliza` | Póliza | Text | Número de la póliza vigente que se variará |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Variación |
+| TIPO DE TRÁMITE | `PolizaMadre` | Póliza Colectiva | Text | Aplica si pertenece a póliza colectiva |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de la póliza vigente que se variará |
 
 ## 8.2 Datos del tomador
 
@@ -200,27 +200,27 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | DATOS DEL RIESGO | `Riesgo.Capacidad` | Capacidad | Number | Capacidad del vehículo |
 | DATOS DEL RIESGO | `Riesgo.Tipo` | Tipo Vehículo | Text | Tipo de vehículo |
 | DATOS DEL RIESGO | `Riesgo.VIN` | Chasis/VIN | Text | Identificador del vehículo |
-| DATOS DEL RIESGO | `Riesgo.NroMotor` | Nro Motor | Text | Número de motor |
+| DATOS DEL RIESGO | `Riesgo.NroMotor` | N.º de motor | Text | Número de motor |
 | DATOS DEL RIESGO | `Riesgo.Uso` | Uso | List | Personal, comercial, internacional u otro |
 | DATOS DEL RIESGO | `Riesgo.MonedaValor` | Moneda | List | Colones o dólares |
 | DATOS DEL RIESGO | `Riesgo.Valor` | Valor | Number | Valor declarado |
-| DATOS DEL RIESGO | `Riesgo.ActualizacionAutomatica` | Actualizacion monto | List | Sí / No |
+| DATOS DEL RIESGO | `Riesgo.ActualizacionAutomatica` | Actualización monto | List | Sí / No |
 | DATOS DEL RIESGO | `Riesgo.Modificado` | A medida/Modificado | List | Campo usado para derivación |
 | DATOS DEL RIESGO | `Riesgo.Exonerado` | Exonerado imp. | List | Campo usado para alerta |
 | DATOS DEL RIESGO | `Riesgo.ExtraPrima` | Extraprima | List | Campo usado para alerta |
 
-## 8.5 Aspectos relacionados al riesgo
+## 8.5 Aspectos relacionados con el riesgo
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| ASPECTOS RELACIONADOS AL RIESGO | `Riesgo.InteresAsegurable` | Interés asegurable | List | Dato que debe validar revisión |
-| ASPECTOS RELACIONADOS AL RIESGO | `Acreedor.Nombre` | Acreedor | Text | Aplica si existe acreedor |
-| ASPECTOS RELACIONADOS AL RIESGO | `Acreedor.Identificacion` | Id Acreedor | Text | Identificación del acreedor |
-| ASPECTOS RELACIONADOS AL RIESGO | `Acreedor.TipoIdentificacion` | Tipo de Identificación Acreedor | List | Catálogo del sistema |
-| ASPECTOS RELACIONADOS AL RIESGO | `Acreedor.Monto` | Acreedor Monto | Number | Monto acreedor |
-| ASPECTOS RELACIONADOS AL RIESGO | `Acreedor.Porcentaje` | Porcentaje Acreencia | Number | Porcentaje de acreencia |
-| ASPECTOS RELACIONADOS AL RIESGO | `Conductor.Nombre` | Conductor Habitual | Text | Aplica si se informa conductor |
-| ASPECTOS RELACIONADOS AL RIESGO | `Conductor.Identificacion` | Id Conductor | Text | Identificación del conductor |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Riesgo.InteresAsegurable` | Interés asegurable | List | Dato que debe validar revisión |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Acreedor.Nombre` | Acreedor | Text | Aplica si existe acreedor |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Acreedor.Identificacion` | Id Acreedor | Text | Identificación del acreedor |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Acreedor.TipoIdentificacion` | Tipo de Identificación Acreedor | List | Catálogo del sistema |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Acreedor.Monto` | Acreedor Monto | Number | Monto acreedor |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Acreedor.Porcentaje` | Porcentaje Acreencia | Number | Porcentaje de acreencia |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Conductor.Nombre` | Conductor Habitual | Text | Aplica si se informa conductor |
+| ASPECTOS RELACIONADOS CON EL RIESGO | `Conductor.Identificacion` | Id Conductor | Text | Identificación del conductor |
 
 ## 8.6 Forma de aseguramiento, deducibles y vigencia
 
@@ -239,8 +239,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| ELECCION DE OPCIONES | `FormaDePago` | Forma de pago | List | Debe tomarse del sistema |
-| ELECCION DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
+| ELECCIÓN DE OPCIONES | `FormaDePago` | Forma de pago | List | Debe tomarse del sistema |
+| ELECCIÓN DE OPCIONES | `ConductoDeCobro` | Conducto de cobro | List | Cargo Automático o Deducción Mensual |
 
 ## 8.8 Coberturas
 
@@ -278,7 +278,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | PRIMA DEL SEGURO | `Prima.IVA` | Impuestos IVA | Number | Impuestos |
 | PRIMA DEL SEGURO | `Prima` | Prima Total | Number | Prima total |
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
-| OBSERVACIONES | `Fotografias` | Fotografias | List | Sí, No, No se requieren |
+| OBSERVACIONES | `Fotografias` | Fotografías | List | Sí, No, No se requieren |
 | OBSERVACIONES | `Fotografias.ConsecutivoWeb` | Consecutivo web | Text | Consecutivo de fotos cargadas |
 
 ## 9. Validaciones
@@ -292,7 +292,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | VAL-DOC-003 | Deben existir las dos páginas del deber de información | ROL-CAD | Solicitar documento faltante |
 | VAL-DOC-004 | Debe existir comprobante de entrega | ROL-CAD | Solicitar documento faltante |
 | VAL-DOC-005 | Si la forma de pago es cargo automático o PDM, debe existir documento asociado | ROL-REVISOR | Solicitar documento faltante |
-| VAL-DOC-006 | Debe existir cotizacion | ROL-REVISOR ROL-TRAMITES | Cargar el documento - ROL-TRAMITES opcional |
+| VAL-DOC-006 | Debe existir cotización | ROL-REVISOR ROL-TRAMITES | Cargar el documento - ROL-TRAMITES opcional |
 
 ### 9.2 Validaciones de consistencia
 
@@ -325,7 +325,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 - Solicitud inicial.
 - Documentos adjuntos.
 - Datos capturados o extraídos automáticamente.
-- Revisiones de consistencia y documentos antes de crear tramite.
+- Revisiones de consistencia y documentos antes de crear trámite.
 
 #### Tareas
 
@@ -390,8 +390,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Resultado | Próximo rol |
 |---|---|
-| Póliza actualizada | ROL-REVISIÓN |
-| Error detectado | ROL-REVISIÓN |
+| Póliza actualizada | ROL-REVISION |
+| Error detectado | ROL-REVISION |
 
 
 ### 11.4 Revisión final
@@ -406,7 +406,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 2. Enviar a finiquito si todo es correcto.
 3. Devolver a digitación si hay errores.
 
-(en el futuro, crear nuevo tramite para sede si se requiere revisión especial)
+(en el futuro, crear nuevo trámite para sede si se requiere revisión especial)
 
 #### Salidas posibles
 
@@ -419,7 +419,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 #### Entrada
 
-- Poliza en SIP.
+- Póliza en SIP.
 - Póliza verificada.
 - Datos coincidentes.
 
@@ -433,5 +433,5 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En producción |
 |---|---|---|---|---|
-| 1.0 | 2026-11-20 | Equipo funcional | Primera versión estandarizada | Si |
-| 1.0 | 2026-12-07 | Sheila y Kennth | Solicitan no cargar cotización en revisor | Si |
+| 1.0 | 2026-11-20 | Equipo funcional | Primera versión estandarizada | Sí |
+| 1.0 | 2026-12-07 | Sheila y Kenneth | Solicitan no cargar cotización en revisor | Sí |

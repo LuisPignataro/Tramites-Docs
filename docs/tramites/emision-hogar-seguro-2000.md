@@ -34,43 +34,43 @@ El trámite de **Emisión de Hogar Seguro 2000** permite la emisión por ROL-DIG
 El trámite ingresa como una **solicitud** al ROL-CAD **CAD - Centro de Atención Digital**. CAD valida la documentación recibida, extrae datos relevantes y crea el trámite en el sistema.
 
 ## 2. ROL-CAD primer paso
-El sistema muestra los documentos faltantes en caso de que no se hayan adjuntados los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.
+El sistema muestra los documentos faltantes en caso de que no se hayan adjuntado los documentos requeridos. CAD puede solicitar que se complete la documentación y mantener la solicitud en espera.
 
-Si los documentos minimos requeridos están presentes se hace una revisón de los datos extraídos con el **asistente para crear tramites** y se valida la consistencia de la información.
+Si los documentos mínimos requeridos están presentes se hace una revisión de los datos extraídos con el **asistente para crear trámites** y se valida la consistencia de la información.
 
 - Obtiene información del registro de bienes inmuebles, descarga la web y adjunta el DOC-REGISTRO-NACIONAL.
-- Verifica el numero de Folio y Propietario.
+- Verifica el número de Folio y Propietario.
 - En caso de que la solicitud diga propietario y no lo sea:
   - Si en observaciones indica que está en proceso de traspaso o que es correcto, se permite continuar. (Proceso manual del ROL-CAD)
   - ↩ **DEVUELVE** al Agente y queda en **Pendientes** mientras el Agente realiza su trabajo.
 
 ROL-CAD debe completar los datos faltantes.
 
-- Campo Enviar a la sede = si ➜ **ENVÍA** a ROL-TRAMITES.
+- Campo Enviar a la sede = sí ➜ **ENVÍA** a ROL-TRAMITES.
 
 - ➜ **ENVÍA** a ROL-REVISION.
 
 ## 3.a ROL-REVISION, segundo paso Revisión 
 
-- Si no existe DOC-COTIZACION-HOGAR, el revisor debe cotizar y subir el documento. El tramite se ➜ **ENVÍA** al sistema para ser procesado y derivado nuevamente a ROL-REVISION cuando esté listo.
+- Si no existe DOC-COTIZACION-HOGAR, el revisor debe cotizar y subir el documento. El trámite se ➜ **ENVÍA** al sistema para ser procesado y derivado nuevamente a ROL-REVISION cuando esté listo.
 
 ROL-REVISION valida la información técnica.
 
-- Verifica o ingresa la prima total. **a mejorar** definir que prima se debe ingresar y cual se obtiene del INS.
+- Verifica o ingresa la prima total. **A mejorar:** definir qué prima se debe ingresar y cuál se obtiene del INS.
 
 - ➜ **ENVÍA** a ROL-DIGITACION para que se digite la póliza en los sistemas del INS.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 3.b Sede ROL-TRAMITES
-ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
+ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.
 
-- Se debe ingresar el valor **Referencia** para hacer seguimiento del tramite.
-- Los tramites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
+- Se debe ingresar el valor **Referencia** para hacer seguimiento del trámite.
+- Los trámites en ROL-TRAMITES quedan en **Pendientes** mientras la SEDE realiza su trabajo.
 
 - ➜ **ENVÍA** a ROL-FINIQUITO una vez emitida la póliza e ingresado el número de póliza.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el CAD haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 4. ROL-DIGITACION, cuarto paso Digitación 
 Digita la póliza en los sistemas del INS, debe ingresar el **número de póliza**.
@@ -84,20 +84,20 @@ ROL-REVISION valida la información digitada y la compara con la información de
 
 - ➜ **ENVÍA** a ROL-FINIQUITO si la póliza ya fue digitada.
 - ↩ **DEVUELVE** a ROL-DIGITACION si detecta inconsistencias, con comentarios para que el digitador haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-DIGITACION quedan en **Pendientes** mientras el digitador realiza su trabajo.
+  - Los trámites devueltos a ROL-DIGITACION quedan en **Pendientes** mientras el digitador realiza su trabajo.
 - ↩ **DEVUELVE** a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.
-  - Los tramites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
+  - Los trámites devueltos a ROL-CAD quedan en **Pendientes** mientras CAD realiza su trabajo.
 
 ## 6. ROL-FINIQUITO
 
 Lee la póliza vía webservice y la carga en SIP.
 
-**provisorio**: Validar numero de Folio y Prima total.
+**provisorio**: Validar número de Folio y Prima total.
 
 ↩ **DEVUELVE** a ROL-REVISION si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.
 
-- Envia notificacion al asegurado y al agente.
-- Cierra el tramite.
+- Envía notificación al asegurado y al agente.
+- Cierra el trámite.
 
 ## 6. Diagrama del flujo 1 a 5 para usuarios
 
@@ -106,8 +106,8 @@ flowchart TD
   A["1. ROL-CAD recibe la solicitud"] --> B{"Documentación mínima completa?"}
   B -->|"No"| C["ROL-CAD pendientes: 
    - Devolver al agente
-   - Espera documentacion
-   -Vuelve a quien lo remitio
+   - Espera documentación
+   - Vuelve a quien lo remitió
   "]
   B -->|"Sí"| D["ROL-CAD completa datos"]
 
@@ -146,7 +146,7 @@ flowchart TD
 
 
 ```
-** explicar cuando el tramite queda en pendientes de ROL-TRAMITE.
+**Pendiente de explicar cuándo el trámite queda en pendientes de ROL-TRAMITES.
 ## 7. Documentos requeridos
 
 | Orden | Documento | Código | Obligatorio | Responsable de validación | Observaciones |
@@ -158,7 +158,7 @@ flowchart TD
 | 5 | Perfeccionamiento | DOC-PERFECCIONAMIENTO | Condicional | ROL-CAD | Se utiliza para el cierre del trámite |
 | 6 | Deber de información - parte 1 | DOC-DEBER-INFORMACION-P1 | Condicional | ROL-CAD | Se utiliza para el cierre del trámite |
 | 7 | Deber de información - parte 2 | DOC-DEBER-INFORMACION-P2 | Condicional | ROL-CAD | Se utiliza para el cierre del trámite |
-| 7 | Cotización | DOC-COTIZACION-HOGAR | Condicional | ROL-REVISION | Si no viene, puede cargarla revisión |
+| 7 | Cotización | DOC-COTIZACION-HOGAR | Condicional | ROL-REVISION | Si no viene, la revisión puede cargarla |
 | 8 | Registro nacional | DOC-REGISTRO-NACIONAL | Documento de registro nacional | No | Documento de consulta web |
 
 ---
@@ -171,8 +171,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | FECHA DE SOLICITUD | `Fecha` | Fecha y Hora | Date | Fecha de ingreso o firma de solicitud |
-| TIPO DE TRAMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Emisión |
-| TIPO DE TRAMITE | `Poliza` | Poliza | Text | Número de póliza si corresponde |
+| TIPO DE TRÁMITE | `TIPOTRAMITE` | Tipo | List | Debe corresponder a Emisión |
+| TIPO DE TRÁMITE | `Poliza` | Póliza | Text | Número de póliza si corresponde |
 
 ## 8.2 Datos del asegurado
 
@@ -194,8 +194,8 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 ## 8.3 Datos de la propiedad
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-|DATOS DE LA PROPIEDAD | `Propiedad.Finca` | Nro de Folio o finca | Text | Numero de folio real o finca |
-|INTERES ASEGURABLE | `InteresAsegurable` | Interés Asegurable | List | Lista de intereses asegurables |
+|DATOS DE LA PROPIEDAD | `Propiedad.Finca` | N.º de folio o finca | Text | Número de folio real o finca |
+|INTERÉS ASEGURABLE | `InteresAsegurable` | Interés Asegurable | List | Lista de intereses asegurables |
 
 ## 8.4 Datos del Acreedor
 
@@ -213,16 +213,16 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 | PRIMA DEL SEGURO | `Prima` | Prima Total | Number | Prima total |
 | OBSERVACIONES | `Observaciones` | Observaciones | Text | Comentarios generales |
 
-## 8.6 Datos de la poliza
+## 8.6 Datos de la póliza
 
 | Sección | Campo actual | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
-| DATOS DE LA POLIZA | `FormaAseguramiento` | Forma de Aseguramiento | List | Valor Declarado, Primer riesgo absoluto o Valor convenido |
-| DATOS DE LA POLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha desde |
-| DATOS DE LA POLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha hasta |
-| DATOS DE LA POLIZA | `Vigencia.Periodo` | Vigencia | List | Anual o Corto Plazo |
-| DATOS DE LA POLIZA | `FormaDePago` | Forma de pago | List | Debe tomarse del sistema |
-| DATOS DE LA POLIZA | `ConductoDeCobro` | Via de pago | List | Cargo Automático o Deducción Mensual |
+| DATOS DE LA PÓLIZA | `FormaAseguramiento` | Forma de Aseguramiento | List | Valor Declarado, Primer riesgo absoluto o Valor convenido |
+| DATOS DE LA PÓLIZA | `Vigencia.Desde` | Vigencia Desde | Date | Fecha desde |
+| DATOS DE LA PÓLIZA | `Vigencia.Hasta` | Vigencia Hasta | Date | Fecha hasta |
+| DATOS DE LA PÓLIZA | `Vigencia.Periodo` | Vigencia | List | Anual o Corto Plazo |
+| DATOS DE LA PÓLIZA | `FormaDePago` | Forma de pago | List | Debe tomarse del sistema |
+| DATOS DE LA PÓLIZA | `ConductoDeCobro` | Vía de pago | List | Cargo Automático o Deducción Mensual |
 
 ## 9. Pasos operativos por rol
 
@@ -288,7 +288,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 1. Tomar datos desde el sistema.
 2. Cargar datos en sistemas del INS, preferentemente copiar y pegar.
 3. Digitar la póliza.
-4. Registrar resultado, carga numero de poliza.
+4. Registrar resultado, carga número de póliza.
 5. Enviar a revisión final.
 
 #### Salidas posibles
@@ -327,7 +327,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 #### Tareas
 
-1. Enviar notificacion al asegurado y al agente.
+1. Enviar notificación al asegurado y al agente.
 2. Cerrar trámite.
 3. Dejar trazabilidad del cierre.
 
@@ -339,7 +339,7 @@ Los campos se documentan usando el **nombre actual del campo**, la **sección de
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
-| 1.0 | 2026-07-14 | Equipo funcional | Primera versión estandarizada | Si |
-| 1.1 | 2026-07-17 | Equipo funcional | Copia del flujo definido en Hogar Comprensivo | Si |
-| 1.2 | 2026-07-20 | Equipo funcional | Flujo en caso de error en finiquito | Si |
-| 1.3 | 2026-08-07 | Equipo funcional | Actualización de versión, fecha y estado de producción en historial | Si |
+| 1.0 | 2026-07-14 | Equipo funcional | Primera versión estandarizada | Sí |
+| 1.1 | 2026-07-17 | Equipo funcional | Copia del flujo definido en Hogar Comprensivo | Sí |
+| 1.2 | 2026-07-20 | Equipo funcional | Flujo para errores en finiquito | Sí |
+| 1.3 | 2026-08-07 | Equipo funcional | Actualización de versión, fecha y estado de producción en historial | Sí |

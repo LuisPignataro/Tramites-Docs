@@ -92,7 +92,7 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#84-datos-del-riesgo-vehiculo">8.4 Datos del riesgo / vehículo</a>
     </li>
-    <li class="toctree-l2"><a class="reference internal" href="#85-aspectos-relacionados-al-riesgo">8.5 Aspectos relacionados al riesgo</a>
+    <li class="toctree-l2"><a class="reference internal" href="#85-aspectos-relacionados-con-el-riesgo">8.5 Aspectos relacionados con el riesgo</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#86-forma-de-aseguramiento-deducibles-y-vigencia">8.6 Forma de aseguramiento, deducibles y vigencia</a>
     </li>
@@ -231,10 +231,10 @@
 <li>➜ <strong>ENVÍA</strong> a ROL-DIGITACION para que se registre la variación en los sistemas del INS o para realizar correcciones.</li>
 <li>➜ <strong>ENVÍA</strong> a ROL-FINIQUITO si la variación ya fue registrada.</li>
 <li>↩ <strong>DEVUELVE</strong> a ROL-CAD si detecta inconsistencias, con comentarios para que el revisor haga las correcciones necesarias.</li>
-<li>Los tramites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
+<li>Los trámites devueltos a ROL-CAD quedan en <strong>Pendientes</strong> mientras CAD realiza su trabajo.</li>
 </ul>
 <h2 id="3b-sede-rol-tramites">3.b Sede ROL-TRAMITES<a class="headerlink" href="#3b-sede-rol-tramites" title="Permanent link">&para;</a></h2>
-<p>ROL-TRAMITES actua como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
+<p>ROL-TRAMITES actúa como un revisor, puede cargar la cotización si no existe, pero no es obligatoria.</p>
 <ul>
 <li>Se debe ingresar el valor <strong>Referencia</strong> para hacer seguimiento del trámite.</li>
 <li>Los trámites en ROL-TRAMITES quedan en <strong>Pendientes</strong> mientras la SEDE realiza su trabajo.</li>
@@ -372,7 +372,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>DOC-COTIZACION-AUT</td>
 <td>Condicional</td>
 <td>ROL-CAD / ROL-REVISION</td>
-<td>Si no viene, puede cargarla revisión</td>
+<td>Si no viene, la revisión puede cargarla</td>
 </tr>
 <tr>
 <td style="text-align: right;">11</td>
@@ -446,21 +446,21 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>Fecha de ingreso o firma de solicitud</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>TIPOTRAMITE</code></td>
 <td>Tipo</td>
 <td>List</td>
 <td>Debe corresponder a Variación</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>PolizaMadre</code></td>
 <td>Póliza Colectiva</td>
 <td>Text</td>
 <td>Aplica si pertenece a póliza colectiva</td>
 </tr>
 <tr>
-<td>TIPO DE TRAMITE</td>
+<td>TIPO DE TRÁMITE</td>
 <td><code>Poliza</code></td>
 <td>Póliza</td>
 <td>Text</td>
@@ -735,7 +735,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>DATOS DEL RIESGO</td>
 <td><code>Riesgo.NroMotor</code></td>
-<td>Nro Motor</td>
+<td>N.º de motor</td>
 <td>Text</td>
 <td>Número de motor</td>
 </tr>
@@ -763,7 +763,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>DATOS DEL RIESGO</td>
 <td><code>Riesgo.ActualizacionAutomatica</code></td>
-<td>Actualizacion monto</td>
+<td>Actualización monto</td>
 <td>List</td>
 <td>Sí / No</td>
 </tr>
@@ -790,7 +790,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 </tbody>
 </table>
-<h2 id="85-aspectos-relacionados-al-riesgo">8.5 Aspectos relacionados al riesgo<a class="headerlink" href="#85-aspectos-relacionados-al-riesgo" title="Permanent link">&para;</a></h2>
+<h2 id="85-aspectos-relacionados-con-el-riesgo">8.5 Aspectos relacionados con el riesgo<a class="headerlink" href="#85-aspectos-relacionados-con-el-riesgo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -803,56 +803,56 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </thead>
 <tbody>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Riesgo.InteresAsegurable</code></td>
 <td>Interés asegurable</td>
 <td>List</td>
 <td>Dato que debe validar revisión</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Nombre</code></td>
 <td>Acreedor</td>
 <td>Text</td>
 <td>Aplica si existe acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Identificacion</code></td>
 <td>Id Acreedor</td>
 <td>Text</td>
 <td>Identificación del acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.TipoIdentificacion</code></td>
 <td>Tipo de Identificación Acreedor</td>
 <td>List</td>
 <td>Catálogo del sistema</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Monto</code></td>
 <td>Acreedor Monto</td>
 <td>Number</td>
 <td>Monto acreedor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Acreedor.Porcentaje</code></td>
 <td>Porcentaje Acreencia</td>
 <td>Number</td>
 <td>Porcentaje de acreencia</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Conductor.Nombre</code></td>
 <td>Conductor Habitual</td>
 <td>Text</td>
 <td>Aplica si se informa conductor</td>
 </tr>
 <tr>
-<td>ASPECTOS RELACIONADOS AL RIESGO</td>
+<td>ASPECTOS RELACIONADOS CON EL RIESGO</td>
 <td><code>Conductor.Identificacion</code></td>
 <td>Id Conductor</td>
 <td>Text</td>
@@ -943,14 +943,14 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </thead>
 <tbody>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>FormaDePago</code></td>
 <td>Forma de pago</td>
 <td>List</td>
 <td>Debe tomarse del sistema</td>
 </tr>
 <tr>
-<td>ELECCION DE OPCIONES</td>
+<td>ELECCIÓN DE OPCIONES</td>
 <td><code>ConductoDeCobro</code></td>
 <td>Conducto de cobro</td>
 <td>List</td>
@@ -1176,7 +1176,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tr>
 <td>OBSERVACIONES</td>
 <td><code>Fotografias</code></td>
-<td>Fotografias</td>
+<td>Fotografías</td>
 <td>List</td>
 <td>Sí, No, No se requieren</td>
 </tr>
@@ -1233,7 +1233,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 </tr>
 <tr>
 <td>VAL-DOC-006</td>
-<td>Debe existir cotizacion</td>
+<td>Debe existir cotización</td>
 <td>ROL-REVISOR ROL-TRAMITES</td>
 <td>Cargar el documento - ROL-TRAMITES opcional</td>
 </tr>
@@ -1358,7 +1358,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Solicitud inicial.</li>
 <li>Documentos adjuntos.</li>
 <li>Datos capturados o extraídos automáticamente.</li>
-<li>Revisiones de consistencia y documentos antes de crear tramite.</li>
+<li>Revisiones de consistencia y documentos antes de crear trámite.</li>
 </ul>
 <h4 id="tareas">Tareas<a class="headerlink" href="#tareas" title="Permanent link">&para;</a></h4>
 <ol>
@@ -1457,11 +1457,11 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <tbody>
 <tr>
 <td>Póliza actualizada</td>
-<td>ROL-REVISIÓN</td>
+<td>ROL-REVISION</td>
 </tr>
 <tr>
 <td>Error detectado</td>
-<td>ROL-REVISIÓN</td>
+<td>ROL-REVISION</td>
 </tr>
 </tbody>
 </table>
@@ -1477,7 +1477,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <li>Enviar a finiquito si todo es correcto.</li>
 <li>Devolver a digitación si hay errores.</li>
 </ol>
-<p>(en el futuro, crear nuevo tramite para sede si se requiere revisión especial)</p>
+<p>(en el futuro, crear nuevo trámite para sede si se requiere revisión especial)</p>
 <h4 id="salidas-posibles_3">Salidas posibles<a class="headerlink" href="#salidas-posibles_3" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -1500,7 +1500,7 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <h3 id="115-finiquito">11.5 Finiquito<a class="headerlink" href="#115-finiquito" title="Permanent link">&para;</a></h3>
 <h4 id="entrada_4">Entrada<a class="headerlink" href="#entrada_4" title="Permanent link">&para;</a></h4>
 <ul>
-<li>Poliza en SIP.</li>
+<li>Póliza en SIP.</li>
 <li>Póliza verificada.</li>
 <li>Datos coincidentes.</li>
 </ul>
@@ -1527,14 +1527,14 @@ En caso de no pasar las validaciones, ↩ <strong>DEVUELVE</strong> a ROL-REVISI
 <td>2026-11-20</td>
 <td>Equipo funcional</td>
 <td>Primera versión estandarizada</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 <tr>
 <td>1.0</td>
 <td>2026-12-07</td>
-<td>Sheila y Kennth</td>
+<td>Sheila y Kenneth</td>
 <td>Solicitan no cargar cotización en revisor</td>
-<td>Si</td>
+<td>Sí</td>
 </tr>
 </tbody>
 </table>
