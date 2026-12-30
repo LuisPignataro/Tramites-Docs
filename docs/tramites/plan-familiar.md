@@ -59,7 +59,7 @@ Antes de llegar a sede, el sistema genera los documentos consolidados necesarios
 
 Una vez enviado por ROL-REVISION, ROL-TRAMITES recibe el trámite en sede.
 
-- ROL-TRAMITES completa los campos **Referencia** y **Enlase** para relacionar el trámite con la aseguradora.
+- ROL-TRAMITES completa los campos **Referencia** y **Enlace** para relacionar el trámite con la aseguradora.
 - El trámite permanece en **Pendientes** mientras se completa la gestión.
 - ROL-TRAMITES completa el campo **Contrato** antes de enviar el trámite a ROL-FINIQUITO.
 - Puede devolver el trámite a ROL-REVISION si considera necesaria información adicional o detecta datos inconsistentes.
@@ -91,7 +91,7 @@ flowchart TD
   REVISION_PEND -->|"Enviar a sede"| TRAMITES["3. ROL-TRAMITES / SEDE"]
   REVISION -->|"Enviar a sede"| TRAMITES
 
-  TRAMITES -->|"Completar Referencia y Enlase<br/>Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
+  TRAMITES -->|"Completar Referencia y Enlace<br/>Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
   TRAMITES_PEND -->|"Mantener"| TRAMITES_PEND
   TRAMITES_PEND -->|"Información adicional o datos por corregir"| REVISION
   TRAMITES -->|"Información adicional o datos por corregir"| REVISION
@@ -145,7 +145,7 @@ Los siguientes campos se completan durante la gestión en ROL-TRAMITES:
 | Sección | Campo | Label | Tipo de dato | Uso |
 |---|---|---|---|---|
 | GESTIÓN EN SEDE | `PlanFamiliar.Referencia` | Referencia | Text | Referencia de seguimiento del trámite ante la aseguradora |
-| GESTIÓN EN SEDE | `PlanFamiliar.Enlase` | Enlase | Text | Enlace o identificador para relacionar el trámite con la aseguradora |
+| GESTIÓN EN SEDE | `PlanFamiliar.Enlace` | Enlace | Text | Enlace o identificador para relacionar el trámite con la aseguradora |
 | GESTIÓN EN SEDE | `PlanFamiliar.Contrato` | Contrato | Text | Número o identificador del contrato que se propaga a los trámites relacionados |
 
 ### 8.5 Comentarios
@@ -214,7 +214,7 @@ Los siguientes campos se completan durante la gestión en ROL-TRAMITES:
 #### Tareas
 
 1. Gestionar la solicitud en los sistemas del INS.
-2. Completar los campos Referencia y Enlase.
+2. Completar los campos Referencia y Enlace.
 3. Mantener el trámite en Pendientes hasta completar la gestión.
 4. Completar el campo Contrato.
 5. Enviar a ROL-REVISION cuando se requiera información adicional o corregir datos.
@@ -233,7 +233,7 @@ Los siguientes campos se completan durante la gestión en ROL-TRAMITES:
 #### Entrada
 
 - Solicitud gestionada por sede.
-- Trámite con los campos Referencia, Enlase y Contrato completos.
+- Trámite con los campos Referencia, Enlace y Contrato completos.
 
 #### Tareas
 
@@ -252,6 +252,6 @@ Los siguientes campos se completan durante la gestión en ROL-TRAMITES:
 
 | Versión | Fecha | Autor | Cambio | En Producción |
 |---|---|---|---|---|
-| 1.2 | 2026-12-29 | Equipo funcional | Incorporación de Contrato, Referencia y Enlase, y actualización del flujo de Finiquito | No |
+| 1.2 | 2026-12-29 | Equipo funcional | Incorporación de Contrato, Referencia y Enlace, y actualización del flujo de Finiquito | No |
 | 1.1 | 2026-12-29 | Equipo funcional | Actualización de campos y documentos del Plan Familiar | No |
 | 1.0 | 2026-12-17 | Equipo funcional | Primera versión del Plan Familiar | No |

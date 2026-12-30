@@ -211,7 +211,7 @@
 <p>Antes de llegar a sede, el sistema genera los documentos consolidados necesarios para la gestión en ROL-TRAMITES.</p>
 <p>Una vez enviado por ROL-REVISION, ROL-TRAMITES recibe el trámite en sede.</p>
 <ul>
-<li>ROL-TRAMITES completa los campos <strong>Referencia</strong> y <strong>Enlase</strong> para relacionar el trámite con la aseguradora.</li>
+<li>ROL-TRAMITES completa los campos <strong>Referencia</strong> y <strong>Enlace</strong> para relacionar el trámite con la aseguradora.</li>
 <li>El trámite permanece en <strong>Pendientes</strong> mientras se completa la gestión.</li>
 <li>ROL-TRAMITES completa el campo <strong>Contrato</strong> antes de enviar el trámite a ROL-FINIQUITO.</li>
 <li>Puede devolver el trámite a ROL-REVISION si considera necesaria información adicional o detecta datos inconsistentes.</li>
@@ -240,7 +240,7 @@
   REVISION_PEND --&gt;|"Enviar a sede"| TRAMITES["3. ROL-TRAMITES / SEDE"]
   REVISION --&gt;|"Enviar a sede"| TRAMITES
 
-  TRAMITES --&gt;|"Completar Referencia y Enlase&lt;br/&gt;Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
+  TRAMITES --&gt;|"Completar Referencia y Enlace&lt;br/&gt;Gestión pendiente: Mantener (Hold)"| TRAMITES_PEND["3.1 Sede en pendientes"]
   TRAMITES_PEND --&gt;|"Mantener"| TRAMITES_PEND
   TRAMITES_PEND --&gt;|"Información adicional o datos por corregir"| REVISION
   TRAMITES --&gt;|"Información adicional o datos por corregir"| REVISION
@@ -389,8 +389,8 @@
 </tr>
 <tr>
 <td>GESTIÓN EN SEDE</td>
-<td><code>PlanFamiliar.Enlase</code></td>
-<td>Enlase</td>
+<td><code>PlanFamiliar.Enlace</code></td>
+<td>Enlace</td>
 <td>Text</td>
 <td>Enlace o identificador para relacionar el trámite con la aseguradora</td>
 </tr>
@@ -507,7 +507,7 @@
 <h4 id="tareas_2">Tareas<a class="headerlink" href="#tareas_2" title="Permanent link">&para;</a></h4>
 <ol>
 <li>Gestionar la solicitud en los sistemas del INS.</li>
-<li>Completar los campos Referencia y Enlase.</li>
+<li>Completar los campos Referencia y Enlace.</li>
 <li>Mantener el trámite en Pendientes hasta completar la gestión.</li>
 <li>Completar el campo Contrato.</li>
 <li>Enviar a ROL-REVISION cuando se requiera información adicional o corregir datos.</li>
@@ -540,7 +540,7 @@
 <h4 id="entrada_3">Entrada<a class="headerlink" href="#entrada_3" title="Permanent link">&para;</a></h4>
 <ul>
 <li>Solicitud gestionada por sede.</li>
-<li>Trámite con los campos Referencia, Enlase y Contrato completos.</li>
+<li>Trámite con los campos Referencia, Enlace y Contrato completos.</li>
 </ul>
 <h4 id="tareas_3">Tareas<a class="headerlink" href="#tareas_3" title="Permanent link">&para;</a></h4>
 <ol>
@@ -580,7 +580,7 @@
 <td>1.2</td>
 <td>2026-12-29</td>
 <td>Equipo funcional</td>
-<td>Incorporación de Contrato, Referencia y Enlase, y actualización del flujo de Finiquito</td>
+<td>Incorporación de Contrato, Referencia y Enlace, y actualización del flujo de Finiquito</td>
 <td>No</td>
 </tr>
 <tr>
